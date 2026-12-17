@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RHConnect Gabon</title><link rel="stylesheet" href="/css/style.css"></head>
+<body data-page="candidature"><main>
+<h1>Déposer une candidature</h1>
+<form id="f"><label>Nom complet<input name="nom" required maxlength="100"></label>
+<label>Adresse e-mail<input type="email" name="email" required maxlength="100"></label>
+<label>Poste visé<input name="poste" required maxlength="100"></label>
+<label>Diplôme<select name="diplome" style="display:block;width:100%;padding:13px;margin:6px 0"><option>BAC</option><option>BTS</option><option>Licence</option><option>Master</option></select></label>
+<button class="btn">Envoyer ma candidature</button></form><p id="msg" role="status"></p>
+</main><script src="/js/app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/__/firebase/init.js"></script><script src="/js/candidature.js"></script></body></html>

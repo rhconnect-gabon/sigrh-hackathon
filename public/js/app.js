@@ -14,3 +14,4 @@ const bascule=o=>document.body.classList.toggle('ouvert',o);
 document.getElementById('ouvrir').onclick=()=>bascule(true);
 document.querySelector('.voile').onclick=()=>bascule(false);
 document.querySelector('.menu').onclick=()=>bascule(false);
+document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/candidature.html">Déposer une candidature</a><a href="/admin.html">Espace RH</a>');

@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function staff() { return request.auth != null &&
+      get(/databases/$(db)/documents/utilisateurs/$(request.auth.uid)).data.role in ['admin','rh']; }
+    match /utilisateurs/{uid} { allow read: if request.auth != null && request.auth.uid == uid; }
+    match /candidatures/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['nom','email','poste','diplome','statut','date'])
+        && request.resource.data.statut == 'soumise'
+        && request.resource.data.date == request.time
+        && request.resource.data.nom is string && request.resource.data.nom.size() < 120
+        && request.resource.data.email is string && request.resource.data.email.size() < 120
+        && request.resource.data.poste is string && request.resource.data.poste.size() < 120
+        && request.resource.data.diplome in ['BAC','BTS','Licence','Master'];
+      allow read: if staff();
+      allow update: if staff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut','motif'])
+        && request.resource.data.statut in ['validée','rejetée'];
+    }
+    match /journal/{id} {
+      allow read: if staff();
+      allow create: if staff() && request.resource.data.auteur == request.auth.uid
+        && request.resource.data.date == request.time;
+    }
+  }
+}
