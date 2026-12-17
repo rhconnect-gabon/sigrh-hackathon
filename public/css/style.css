@@ -43,3 +43,4 @@ li:nth-child(2){border-color:var(--jaune)}li:nth-child(3){border-color:var(--ble
 .btn.danger{background:#b3261e;box-shadow:0 4px 0 #7a1712}
 @media(prefers-reduced-motion:reduce){#trait{transition:none}}
 @media print{body{background:#fff;padding:0}}
+header b{font-size:15px;white-space:nowrap}header small{font-size:10px;white-space:nowrap}

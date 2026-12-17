@@ -27,8 +27,6 @@ const bas=document.querySelector('.bas'),actif=bas.querySelector('[aria-current]
 if(actif){bas.insertAdjacentHTML('beforeend','<span id="trait"></span>');const t=document.getElementById('trait');
 const x=actif.offsetLeft+actif.offsetWidth/2-22;t.style.transform=`translateX(${+sessionStorage.trait||x}px)`;
 t.getBoundingClientRect();t.style.transform=`translateX(${x}px)`;sessionStorage.trait=x;}
-const hero=document.querySelector('.hero');
-if(hero)hero.insertAdjacentHTML('beforebegin','<img class="banniere" src="/img/banniere.jpg" alt="RHConnect Gabon : recrutement, carrière, retraite">');
 const teinte=()=>document.querySelectorAll('main .btn').forEach(b=>{const t=b.textContent;if(t.startsWith('Rejeter'))b.classList.add('danger');if(/^(Imprimer|Se déconnecter|Demander)/.test(t))b.classList.add('second');});
 teinte();new MutationObserver(teinte).observe(document.querySelector('main'),{childList:true,subtree:true});
 })();
