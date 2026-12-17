@@ -8,8 +8,8 @@ document.body.insertAdjacentHTML('afterbegin',`
 <a class="ic" href="/#notifications" aria-label="Notifications">${svg('cloche')}</a>
 <a class="ic" href="/login.html" aria-label="Mon compte">${svg('user')}</a></header>
 <div class="voile"></div>
-<nav class="menu"><h2>Menu</h2><a href="/">Accueil</a><a href="/#services">Les trois démarches</a><a href="/#suivi">Suivre un dossier</a><a href="/login.html">Se connecter</a></nav>
-<nav class="bas">${lien('/','home','Accueil','accueil')}${lien('/#suivi','suivi','Suivi','')}${lien('/login.html','user','Compte','login')}</nav>`);
+<nav class="menu"><h2>Menu</h2><a href="/">Accueil</a><a href="/#services">Les trois démarches</a><a href="/suivi.html">Suivre un dossier</a><a href="/login.html">Se connecter</a></nav>
+<nav class="bas">${lien('/','home','Accueil','accueil')}${lien('/suivi.html','suivi','Suivi','')}${lien('/login.html','user','Compte','login')}</nav>`);
 const bascule=o=>document.body.classList.toggle('ouvert',o);
 document.getElementById('ouvrir').onclick=()=>bascule(true);
 document.querySelector('.voile').onclick=()=>bascule(false);

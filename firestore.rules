@@ -1,6 +1,17 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
+    match /suivi/{id} {
+      allow get: if true;
+      allow create: if staff() || (request.resource.data.keys().hasOnly(['statut'])
+        && request.resource.data.statut == 'soumise'
+        && existsAfter(/databases/$(db)/documents/candidatures/$(id)));
+      allow update: if staff();
+    }
+    match /documents/{code} {
+      allow get: if true;
+      allow create: if staff();
+    }
     function moi() { return get(/databases/$(db)/documents/utilisateurs/$(request.auth.uid)).data.matricule; }
     match /agents/{m} {
       allow read: if request.auth != null && (staff() || moi() == m);

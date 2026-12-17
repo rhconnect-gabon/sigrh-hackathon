@@ -12,7 +12,7 @@ if(c.statut==='soumise')for(const [texte,statut] of [['Valider','validée'],['Re
 const b=document.createElement('button');b.className='btn';b.textContent=texte;
 b.onclick=()=>{const maj={statut};
 if(statut==='rejetée'){const m=prompt('Motif du rejet');if(!m)return;maj.motif=m;}
-const lot=db.batch();lot.update(d.ref,maj);
+const lot=db.batch();lot.update(d.ref,maj);lot.set(db.doc('suivi/'+d.id),{statut});
 lot.set(db.collection('journal').doc(),{auteur:u.uid,action:statut,objet:d.id,date:firebase.firestore.FieldValue.serverTimestamp()});
 lot.commit().catch(()=>msg.textContent='Action refusée. Vérifiez le réseau et vos droits.');};
 bloc.append(b);}

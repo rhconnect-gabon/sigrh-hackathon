@@ -16,5 +16,5 @@ trace(lot,statut,d.id);await lot.commit();await voir();},k);});
 const limite=new Date();limite.setFullYear(limite.getFullYear()+1);
 el('h2','Départs dans les 12 mois');
 ag.forEach(d=>{const a=d.data();if(a.statut!=='retraité'&&a.retraite<=limite.toISOString().slice(0,10))el('p',a.nom+' : '+a.retraite);});
-el('h2','Tous les agents ('+ag.size+')');ag.forEach(d=>fiche(d.data(),d.id,carte()));
+el('h2','Tous les agents ('+ag.size+')');ag.forEach(d=>{const k=carte(),a=d.data();fiche(a,d.id,k);bouton('Délivrer une attestation',async()=>{const r=db.collection('documents').doc(),lot=db.batch();lot.set(r,{type:a.statut==='retraité'?'Attestation de départ à la retraite':'Attestation de situation administrative',nom:a.nom,matricule:d.id,grade:a.grade,situation:a.statut,date:new Date().toLocaleDateString('fr')});trace(lot,'attestation',d.id);await lot.commit();location.href='/verif.html?c='+r.id;},k);});
 });
