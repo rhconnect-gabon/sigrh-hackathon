@@ -1,6 +1,22 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
+    function moi() { return get(/databases/$(db)/documents/utilisateurs/$(request.auth.uid)).data.matricule; }
+    match /agents/{m} {
+      allow read: if request.auth != null && (staff() || moi() == m);
+      allow create, update: if staff();
+    }
+    match /demandes/{id} {
+      allow read: if request.auth != null && (staff() || resource.data.matricule == moi());
+      allow create: if request.auth != null && request.resource.data.matricule == moi()
+        && request.resource.data.keys().hasOnly(['matricule','type','detail','statut'])
+        && request.resource.data.type in ['avancement','mutation','retraite']
+        && request.resource.data.detail is string && request.resource.data.detail.size() < 120
+        && request.resource.data.statut == 'soumise';
+      allow update: if staff() && resource.data.statut == 'soumise'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut'])
+        && request.resource.data.statut in ['validée','rejetée'];
+    }
     function staff() { return request.auth != null &&
       get(/databases/$(db)/documents/utilisateurs/$(request.auth.uid)).data.role in ['admin','rh']; }
     match /utilisateurs/{uid} { allow read: if request.auth != null && request.auth.uid == uid; }
