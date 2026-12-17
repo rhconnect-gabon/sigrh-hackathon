@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RHConnect Gabon</title><link rel="stylesheet" href="/css/style.css"></head>
+<body data-page="login"><main><h1>Connexion</h1>
+<form id="f"><label>Adresse e-mail<input type="email" id="e" required autocomplete="username"></label>
+<label>Mot de passe<input type="password" id="m" required autocomplete="current-password"></label>
+<button class="btn">Se connecter</button></form>
+<p id="msg" role="status"></p><button class="btn" id="out" hidden>Se déconnecter</button></main>
+<script src="/js/app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="/__/firebase/init.js"></script>
+<script>
+const $=i=>document.getElementById(i),auth=firebase.auth();
+auth.onAuthStateChanged(u=>{$('f').hidden=!!u;$('out').hidden=!u;$('msg').textContent=u?'Connecté : '+u.email:''});
+$('f').onsubmit=e=>{e.preventDefault();$('msg').textContent='Connexion…';
+auth.signInWithEmailAndPassword($('e').value,$('m').value).catch(()=>$('msg').textContent='Connexion impossible. Vérifiez l’e-mail, le mot de passe et le réseau.')};
+$('out').onclick=()=>auth.signOut();
+</script></body></html>

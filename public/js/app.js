@@ -1,0 +1,16 @@
+const I={menu:'M4 6h16M4 12h16M4 18h16',cloche:'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',user:'M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-4 4-6 8-6s8 2 8 6',home:'M3 11l9-8 9 8M5 10v10h14V10',suivi:'M11 18a7 7 0 100-14 7 7 0 000 14M16 16l5 5'};
+const svg=n=>`<svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg>`;
+const page=document.body.dataset.page;
+const lien=(h,n,t,p)=>`<a href="${h}" ${p===page?'aria-current="page"':''}>${svg(n)}${t}</a>`;
+document.body.insertAdjacentHTML('afterbegin',`
+<header><button class="ic" id="ouvrir" aria-label="Ouvrir le menu">${svg('menu')}</button>
+<img src="/img/logo.png" alt="" onerror="this.remove()"><b>RHConnect Gabon</b>
+<a class="ic" href="/#notifications" aria-label="Notifications">${svg('cloche')}</a>
+<a class="ic" href="/login.html" aria-label="Mon compte">${svg('user')}</a></header>
+<div class="voile"></div>
+<nav class="menu"><h2>Menu</h2><a href="/">Accueil</a><a href="/#services">Les trois démarches</a><a href="/#suivi">Suivre un dossier</a><a href="/login.html">Se connecter</a></nav>
+<nav class="bas">${lien('/','home','Accueil','accueil')}${lien('/#suivi','suivi','Suivi','')}${lien('/login.html','user','Compte','login')}</nav>`);
+const bascule=o=>document.body.classList.toggle('ouvert',o);
+document.getElementById('ouvrir').onclick=()=>bascule(true);
+document.querySelector('.voile').onclick=()=>bascule(false);
+document.querySelector('.menu').onclick=()=>bascule(false);
