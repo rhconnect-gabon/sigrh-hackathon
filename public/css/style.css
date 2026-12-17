@@ -20,3 +20,26 @@ h1{line-height:1.2;margin:0 0 10px;font-size:28px}
 li{margin:14px 0}
 input{display:block;width:100%;padding:13px;margin:6px 0 14px;border:1px solid #9aabc2;border-radius:10px;font-size:16px}
 [hidden]{display:none!important}
+/* habillage */
+:root{--vert:#009e60;--jaune:#fcd116;--bleu:#3a75c4;--nuit:#0b2a4a;--fond:#e8f0f9}
+body{background:linear-gradient(#dbe8f7,#eef7f1) fixed;padding-top:76px}
+header{background:var(--nuit);color:#fff;height:68px;border:0;border-bottom:8px solid;border-image:linear-gradient(var(--vert) 33%,var(--jaune) 33% 66%,var(--bleu) 66%) 0 0 8 0}
+header img{height:44px;width:44px}header b{line-height:1.15}header small{display:block;color:var(--jaune);font-size:11px;font-weight:600}
+header .ic{color:#fff}
+.bas{background:var(--nuit);height:66px}.bas a,.bas a[aria-current]{color:#b9cbe2;flex:1;height:100%;justify-content:center}
+.bas a[aria-current]{color:#fff}
+#trait{position:absolute;bottom:5px;left:0;height:4px;width:44px;border-radius:4px;background:var(--jaune);transition:transform .3s}
+.menu{background:var(--nuit);overflow:auto}.menu h2{color:#fff}.menu img{width:72px}
+.menu a{color:#fff;padding:12px;border-radius:8px}.menu a[aria-current]{background:#ffffff1f;border-left:4px solid var(--jaune)}
+h1,h2{color:var(--nuit)}.hero h1,.menu h2{color:#fff}
+.hero{background:var(--nuit)}.banniere{width:100%;border-radius:14px;margin-bottom:14px;display:block}
+form,#doc{background:#fff;padding:18px;border-radius:16px;border-top:5px solid var(--vert);box-shadow:0 4px 14px #0b2a4a1f}
+main [style*="radius"]{border-left:5px solid var(--bleu);box-shadow:0 4px 14px #0b2a4a1f}
+main li{list-style:none;background:#fff;padding:14px;border-radius:12px;border-left:5px solid var(--vert)}main ul{padding:0}
+li:nth-child(2){border-color:var(--jaune)}li:nth-child(3){border-color:var(--bleu)}
+.btn{background:var(--vert);color:#fff;box-shadow:0 4px 0 #00693e}.btn:active{transform:translateY(3px);box-shadow:none}
+.hero .btn{background:var(--jaune);color:var(--nuit);box-shadow:0 4px 0 #b89500}
+.btn.second{background:#fff;color:var(--nuit);border:2px solid var(--bleu);box-shadow:none}
+.btn.danger{background:#b3261e;box-shadow:0 4px 0 #7a1712}
+@media(prefers-reduced-motion:reduce){#trait{transition:none}}
+@media print{body{background:#fff;padding:0}}

@@ -16,3 +16,19 @@ document.querySelector('.voile').onclick=()=>bascule(false);
 document.querySelector('.menu').onclick=()=>bascule(false);
 document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/candidature.html">Déposer une candidature</a><a href="/admin.html">Espace RH</a>');
 document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/agent.html">Mon dossier</a><a href="/agents.html">Agents et carrières</a>');
+// habillage
+(()=>{
+document.querySelector('header b').innerHTML='RHConnect Gabon<small>Recrutement · Carrière · Retraite</small>';
+if(!document.querySelector('header img'))document.querySelector('header b').insertAdjacentHTML('beforebegin','<img src="/img/logo.png" alt="">');
+document.querySelector('.menu').insertAdjacentHTML('afterbegin','<img src="/img/logo.png" alt="">');
+const ici=location.pathname.replace(/\.html$/,'')||'/',meme=a=>!a.hash&&a.pathname.replace(/\.html$/,'')===ici;
+document.querySelectorAll('.menu a,.bas a').forEach(a=>meme(a)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const bas=document.querySelector('.bas'),actif=bas.querySelector('[aria-current]');
+if(actif){bas.insertAdjacentHTML('beforeend','<span id="trait"></span>');const t=document.getElementById('trait');
+const x=actif.offsetLeft+actif.offsetWidth/2-22;t.style.transform=`translateX(${+sessionStorage.trait||x}px)`;
+t.getBoundingClientRect();t.style.transform=`translateX(${x}px)`;sessionStorage.trait=x;}
+const hero=document.querySelector('.hero');
+if(hero)hero.insertAdjacentHTML('beforebegin','<img class="banniere" src="/img/banniere.jpg" alt="RHConnect Gabon : recrutement, carrière, retraite">');
+const teinte=()=>document.querySelectorAll('main .btn').forEach(b=>{const t=b.textContent;if(t.startsWith('Rejeter'))b.classList.add('danger');if(/^(Imprimer|Se déconnecter|Demander)/.test(t))b.classList.add('second');});
+teinte();new MutationObserver(teinte).observe(document.querySelector('main'),{childList:true,subtree:true});
+})();
