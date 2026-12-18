@@ -66,7 +66,8 @@ const ag=await A.charge('agents');ag.sort((x,y)=>A.nomComplet(x).localeCompare(A
 z.append(h('div',{class:'acts'},
 A.bouton('Nouvel agent',async()=>{if(await A.nouvelAgent())await A.maj();}),
 A.bouton('Exporter en CSV',()=>A.csv('agents',[['Matricule','Nom','Prénom','Sexe','Naissance','E-mail','Téléphone','Catégorie','Grade','Direction','Recrutement','Situation','Retraite prévue'],
-...ag.map(a=>[a.id,a.nom,a.prenom,a.sexe,a.naissance,a.email,a.telephone,a.categorie,a.grade,a.direction,a.recrutement,a.statut,a.retraite])]),'second')));
+...ag.map(a=>[a.id,a.nom,a.prenom,a.sexe,a.naissance,a.email,a.telephone,a.categorie,a.grade,a.direction,a.recrutement,a.statut,a.retraite])]),'second'),
+A.role==='admin'&&A.demoBouton?A.demoBouton(ag):null));
 A.liste(z,ag,{archives:true,arch:a=>a.statut==='archivé',
 filtres:[{l:'Toutes les catégories',o:[...A.params.categories,['_','Non classé']],f:(a,v)=>(a.categorie||'_')===v},{l:'Toutes les situations',o:SITUATIONS,f:(a,v)=>a.statut===v}],
 texte:a=>[a.id,a.nom,a.prenom,a.categorie,a.grade,a.direction,a.email].join(' '),
