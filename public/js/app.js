@@ -72,3 +72,6 @@ setTimeout(()=>{if(u.pathname===location.pathname)bascule(false);location.href=a
 // PWA : manifest, couleur du navigateur et service worker
 (()=>{document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#00693e">');
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));})();
+
+// Icônes : favicon et icône d'écran d'accueil iOS
+(()=>{document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="64x64" href="/img/icon-64.png"><link rel="apple-touch-icon" href="/img/icon-180.png">');})();

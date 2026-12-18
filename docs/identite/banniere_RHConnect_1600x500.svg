@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" width="1600" height="500">
+<rect width="1600" height="500" fill="#FFFFFF"/>
+<rect x="0.0" y="0.0" width="1600.0" height="500.0" fill="#0b2a4a"/>
+<rect x="0.0" y="0.0" width="1600.0" height="14.0" fill="#009E60"/>
+<rect x="0.0" y="14.0" width="1600.0" height="14.0" fill="#FCD116"/>
+<rect x="0.0" y="28.0" width="1600.0" height="14.0" fill="#3A75C4"/>
+<rect x="0.0" y="458.0" width="1600.0" height="14.0" fill="#009E60"/>
+<rect x="0.0" y="472.0" width="1600.0" height="14.0" fill="#FCD116"/>
+<rect x="0.0" y="486.0" width="1600.0" height="14.0" fill="#3A75C4"/>
+<circle cx="230.0" cy="250.0" r="181.6" fill="#0b2a4a"/>
+<clipPath id="c91616"><circle cx="230.0" cy="250.0" r="170.0"/></clipPath><g clip-path="url(#c91616)"><rect x="0.0" y="80.0" width="3000.0" height="193.3" fill="#009E60"/>
+<rect x="0.0" y="193.3" width="3000.0" height="306.7" fill="#FCD116"/>
+<rect x="0.0" y="306.7" width="3000.0" height="421.0" fill="#3A75C4"/></g>
+<circle cx="230.0" cy="250.0" r="170.0" fill="none" stroke="#FFFFFF" stroke-width="5.4"/>
+<polygon points="152.7,187.4 168.2,139.5 216.9,166.5" fill="#111111"/>
+<polygon points="307.3,187.4 291.8,139.5 243.1,166.5" fill="#111111"/>
+<polygon points="165.1,182.0 172.8,153.4 200.6,168.1" fill="#009E60"/>
+<polygon points="294.9,182.0 287.2,153.4 259.4,168.1" fill="#009E60"/>
+<polygon points="230.0,153.4 236.1,153.5 242.0,154.0 247.7,154.6 253.2,155.6 258.5,156.8 263.6,158.2 268.4,160.0 273.0,161.9 277.4,164.2 281.6,166.6 285.5,169.4 289.2,172.3 292.6,175.6 295.8,179.0 298.7,182.7 301.3,186.6 303.7,190.8 305.7,195.1 307.5,199.7 309.0,204.6 310.2,209.6 311.1,214.9 311.7,220.4 311.9,226.0 311.9,226.0 311.8,231.4 311.4,236.8 310.6,242.3 309.5,247.8 308.1,253.3 306.4,258.9 304.3,264.4 302.0,270.0 299.4,275.5 296.5,281.0 293.3,286.4 289.8,291.7 286.1,297.0 282.1,302.2 277.9,307.2 273.4,312.2 268.7,317.0 263.8,321.7 258.6,326.2 253.3,330.5 247.8,334.6 242.0,338.6 236.1,342.3 230.0,345.8 230.0,345.8 223.9,342.3 218.0,338.6 212.2,334.6 206.7,330.5 201.4,326.2 196.2,321.7 191.3,317.0 186.6,312.2 182.1,307.2 177.9,302.2 173.9,297.0 170.2,291.7 166.7,286.4 163.5,281.0 160.6,275.5 158.0,270.0 155.7,264.4 153.6,258.9 151.9,253.3 150.5,247.8 149.4,242.3 148.6,236.8 148.2,231.4 148.1,226.0 148.1,226.0 148.3,220.4 148.9,214.9 149.8,209.6 151.0,204.6 152.5,199.7 154.3,195.1 156.3,190.8 158.7,186.6 161.3,182.7 164.2,179.0 167.4,175.6 170.8,172.3 174.5,169.4 178.4,166.6 182.6,164.2 187.0,161.9 191.6,160.0 196.4,158.2 201.5,156.8 206.8,155.6 212.3,154.6 218.0,154.0 223.9,153.5 230.0,153.4" fill="#111111"/>
+<polygon points="175.9,221.4 213.8,230.7 202.2,245.4 171.3,239.2" fill="#FCD116"/>
+<polygon points="284.1,221.4 246.2,230.7 257.8,245.4 288.7,239.2" fill="#FCD116"/>
+<polygon points="199.1,228.4 204.5,229.1 203.7,242.3 198.3,241.5" fill="#111111"/>
+<polygon points="260.9,228.4 255.5,229.1 256.3,242.3 261.7,241.5" fill="#111111"/>
+<polygon points="218.4,270.9 241.6,270.9 230.0,285.5" fill="#3A75C4"/>
+<polyline points="230.0,285.5 230.0,299.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="230.0,299.5 220.7,308.0 212.2,308.7 204.5,303.3" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="230.0,299.5 239.3,308.0 247.8,308.7 255.5,303.3" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="131.1,345.8 171.3,372.9" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="171.3,372.9 230.0,361.3" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="230.0,361.3 288.7,372.9" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="288.7,372.9 328.9,345.8" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="131.1" cy="345.8" r="6.6" fill="#FFFFFF"/>
+<circle cx="171.3" cy="372.9" r="6.6" fill="#FFFFFF"/>
+<circle cx="230.0" cy="361.3" r="8.1" fill="#FCD116" stroke="#111111" stroke-width="3"/>
+<circle cx="288.7" cy="372.9" r="6.6" fill="#FFFFFF"/>
+<circle cx="328.9" cy="345.8" r="6.6" fill="#FFFFFF"/>
+<text x="470.0" y="208.7" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="96.0" fill="#FFFFFF" text-anchor="start">RHConnect Gabon</text>
+<text x="474.0" y="284.4" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="42.0" fill="#FCD116" text-anchor="start">Recrutement  •  Carrière  •  Retraite</text>
+<text x="474.0" y="347.9" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="34.0" fill="#cfe0f5" text-anchor="start">Le parcours de l'agent, en toute transparence</text>
+<rect x="474.0" y="372.0" width="170.0" height="50.0" rx="25.0" fill="#009E60"/>
+<text x="559.0" y="406.0" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="28.0" fill="#FFFFFF" text-anchor="middle">Agent</text>
+<rect x="664.0" y="372.0" width="170.0" height="50.0" rx="25.0" fill="#FCD116"/>
+<text x="749.0" y="406.0" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="28.0" fill="#111111" text-anchor="middle">RH</text>
+<rect x="854.0" y="372.0" width="170.0" height="50.0" rx="25.0" fill="#3A75C4"/>
+<text x="939.0" y="406.0" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="28.0" fill="#FFFFFF" text-anchor="middle">Directeur</text>
+</svg>
