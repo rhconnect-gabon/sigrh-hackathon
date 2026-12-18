@@ -78,6 +78,6 @@ const vis=A.ordre.filter(o=>!o.admin||A.role==='admin'),id=location.hash.slice(1
 document.querySelectorAll('.onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===o.id));
 const cont=h('div');$('#z').replaceChildren(cont);A.msg('Chargement…');
 try{await o.rendu(cont);if(t===A.tok)A.msg('');}
-catch(e){console.error(e);if(t===A.tok)A.msg('Accès refusé ou réseau indisponible.');}};
+catch(e){console.error(e);if(t===A.tok)A.msg('Accès refusé ou réseau indisponible. ['+((e||{}).code||(e||{}).message)+']');}};
 A.maj=async()=>{const y=scrollY;await A.rendre();scrollTo(0,y);};
 
