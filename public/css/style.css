@@ -44,3 +44,4 @@ li:nth-child(2){border-color:var(--jaune)}li:nth-child(3){border-color:var(--ble
 @media(prefers-reduced-motion:reduce){#trait{transition:none}}
 @media print{body{background:#fff;padding:0}}
 header b{font-size:15px;white-space:nowrap}header small{font-size:10px;white-space:nowrap}
+#traitv{position:absolute;left:0;top:0;width:5px;border-radius:4px;background:var(--jaune);transition:transform .35s}.menu a[aria-current]{border-left:0}@media(prefers-reduced-motion:reduce){#traitv{transition:none}}

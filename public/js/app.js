@@ -30,3 +30,8 @@ t.getBoundingClientRect();t.style.transform=`translateX(${x}px)`;sessionStorage.
 const teinte=()=>document.querySelectorAll('main .btn').forEach(b=>{const t=b.textContent;if(t.startsWith('Rejeter'))b.classList.add('danger');if(/^(Imprimer|Se déconnecter|Demander)/.test(t))b.classList.add('second');});
 teinte();new MutationObserver(teinte).observe(document.querySelector('main'),{childList:true,subtree:true});
 })();
+// trait menu
+(()=>{const m=document.querySelector('.menu'),a=m.querySelector('[aria-current]');if(!a)return;
+m.insertAdjacentHTML('beforeend','<span id="traitv"></span>');const t=document.getElementById('traitv'),y=a.offsetTop+8;
+t.style.height=(a.offsetHeight-16)+'px';t.style.transform=`translateY(${+sessionStorage.traitV||y}px)`;
+document.getElementById('ouvrir').addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{t.style.transform=`translateY(${y}px)`;sessionStorage.traitV=y;})));})();
