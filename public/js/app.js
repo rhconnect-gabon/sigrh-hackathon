@@ -75,3 +75,33 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 
 // Icônes : favicon et icône d'écran d'accueil iOS
 (()=>{document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="64x64" href="/img/icon-64.png"><link rel="apple-touch-icon" href="/img/icon-180.png">');})();
+
+// Avatar du compte : photo de profil (ou initiale) à la place de l'icône « tête » quand on est connecté.
+// Une copie est gardée dans localStorage pour l'afficher aussi sur les pages sans connexion Firebase.
+(()=>{
+const CLE='rhc_avatar',PHOTO=/^data:image\/jpeg;base64,/;
+const lien=document.querySelector('header a[aria-label="Mon compte"]');if(!lien)return;
+const icone=lien.innerHTML;
+const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){return null;}};
+const ecrire=v=>{try{if(v)localStorage.setItem(CLE,JSON.stringify(v));else localStorage.removeItem(CLE);}catch(e){}};
+const afficher=v=>{
+  const cible=v?'/profil.html':'/login.html';
+  document.querySelectorAll('.menu a[href="/login.html"],.menu a[href="/profil.html"],.bas a[href="/login.html"],.bas a[href="/profil.html"]').forEach(a=>a.setAttribute('href',cible));
+  lien.setAttribute('href',cible);lien.setAttribute('aria-label',v?'Mon profil':'Mon compte');
+  lien.textContent='';
+  if(!v){lien.innerHTML=icone;return;}
+  if(PHOTO.test(v.photo||'')){const i=document.createElement('img');i.className='avatar';i.alt='Mon profil';i.src=v.photo;lien.append(i);}
+  else{const s=document.createElement('span');s.className='avatar ini';s.textContent=(v.mail||'?').charAt(0).toUpperCase();lien.append(s);}
+};
+window.majAvatar=(photo,mail)=>{const v={photo:photo||'',mail:mail||(lire()||{}).mail||''};ecrire(v);afficher(v);};
+afficher(lire());
+addEventListener('load',()=>{try{
+  if(!window.firebase||!firebase.apps||!firebase.apps.length||!firebase.auth||!firebase.firestore)return;
+  firebase.auth().onAuthStateChanged(async u=>{
+    if(!u){ecrire(null);afficher(null);return;}
+    let photo='';
+    try{photo=((await firebase.firestore().doc('utilisateurs/'+u.uid).get()).data()||{}).photo||'';}catch(e){}
+    window.majAvatar(photo,u.email);
+  });
+}catch(e){}});
+})();

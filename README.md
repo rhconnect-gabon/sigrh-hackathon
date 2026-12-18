@@ -79,6 +79,8 @@ Les règles (`firestore.rules`) appliquent, par collection : accès par rôle, c
 - Trois rôles (agent, RH, administrateur). La validation par un directeur de direction n'est pas implémentée.
 - L'attestation est imprimée ou enregistrée en PDF depuis la page de vérification, sans génération PDF dédiée.
 - Pas de limitation anti-spam sur les formulaires publics.
+- Les photos de profil sont réduites (256 px) et stockées en base64 dans Firestore, sans stockage externe.
+- Les listes de spécialités et de fonctions des tuiles d’inscription sont générales, pas la nomenclature officielle des corps et emplois.
 - La liste des ministères et secteurs est une liste générale, à remplacer par la source officielle.
 - Quotas gratuits Firebase : suffisants pour un concours, hors périmètre pour un passage à l'échelle.
 

@@ -116,3 +116,20 @@ main li{box-sizing:border-box;width:100%;min-height:64px;display:block;padding:2
 .tuile.sug::after{content:"Suggéré";font-size:.7rem;font-weight:700;color:var(--vert,#00693e)}
 .cache-req{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 @media(min-width:640px){.tuiles{grid-template-columns:repeat(3,1fr)}}
+
+/* Avatar du compte et page de profil */
+header .ic .avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;border:2px solid #f5c400;box-sizing:border-box}
+.avatar.ini{display:flex;align-items:center;justify-content:center;background:var(--vert,#00693e);color:#fff;font-weight:700;font-size:.95rem}
+.profil-tete{display:flex;gap:16px;align-items:center;background:#fff;border-radius:14px;padding:16px;margin:12px 0}
+.profil-tete h2{margin:0 0 2px}
+.profil-tete .sub{margin:0 0 8px}
+.profil-tete .avatar{width:88px;height:88px;flex:none;border-radius:50%;object-fit:cover;border:3px solid #f5c400;box-sizing:border-box}
+.profil-tete .avatar.ini{font-size:2rem}
+.pcarte{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}
+.pcarte h2{font-size:1rem;margin:0 0 4px;color:var(--vert,#00693e)}
+.pcarte h3{font-size:.9rem;margin:12px 0 4px}
+.pcarte dl{margin:0}
+.pcarte dt{font-size:.78rem;color:#667;margin-top:10px}
+.pcarte dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.pcarte ul{margin:4px 0 0;padding-left:18px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}

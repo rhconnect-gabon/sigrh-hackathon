@@ -38,7 +38,9 @@ service cloud.firestore {
         && request.resource.data.date == request.time
         && request.resource.data.email == request.auth.token.email;
       allow update: if (staff() && touche(['matricule']))
-        || (admin() && touche(['role','matricule']) && request.resource.data.role in ['agent','rh','admin']);
+        || (admin() && touche(['role','matricule']) && request.resource.data.role in ['agent','rh','admin'])
+        || (connecte() && request.auth.uid == uid && touche(['photo'])
+            && request.resource.data.photo is string && request.resource.data.photo.size() < 60000);
     }
 
     match /agents/{m} {
