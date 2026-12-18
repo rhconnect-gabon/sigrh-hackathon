@@ -35,6 +35,9 @@ Le rôle d'un nouveau compte est forcé à `agent` par les règles ; seul un adm
 
 ## Choix techniques
 
+- **Stockage des pièces dans Firestore** : les pièces sont enregistrées en base64 dans la collection `fichiers` (limite de 950 Ko par fichier) plutôt que sur Cloudinary. Cela évite un service de plus pour la démo ; un stockage externe serait nécessaire au passage à l’échelle.
+- **Attestation PDF** : le document est généré par la page de vérification, avec QR code, puis enregistré en PDF par la fonction d’impression du navigateur (aucune bibliothèque à charger).
+
 - **Frontend** : HTML, CSS et JavaScript sans étape de compilation, pensé mobile d'abord.
 - **PWA** : manifest, service worker (réseau d'abord, cache en secours) et page hors ligne. Installable sur téléphone.
 - **Firebase** : Authentication (email et mot de passe), Firestore (données et règles de sécurité par rôle), Hosting (HTTPS).
@@ -74,6 +77,8 @@ Il n'y a pas d'étape de build. Il faut activer Authentication (email et mot de 
 Les règles (`firestore.rules`) appliquent, par collection : accès par rôle, champs autorisés (`hasOnly`), types et tailles validés, dates imposées côté serveur, suivi et vérification en lecture unitaire (pas de listing public) et journal en ajout seulement. Détails dans [`docs/architecture.md`](docs/architecture.md).
 
 ## Limites connues
+
+- Pièces limitées à 950 Ko par fichier (stockage Firestore) ; l’attestation PDF passe par l’impression du navigateur.
 
 - Les pièces jointes sont stockées en base64 dans Firestore (950 Ko maximum par fichier), sans stockage externe : suffisant pour la démonstration, à remplacer en production.
 - Trois rôles (agent, RH, administrateur). La validation par un directeur de direction n'est pas implémentée.
