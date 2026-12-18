@@ -1,3 +1,4 @@
+// Liste générale des ministères et administrations avec leurs secteurs (formulaire d'inscription).
 R.ADMIN=[
 ['Présidence de la République',['Cabinet du Président','Secrétariat général','Services de sécurité et protection','Direction générale des services administratifs']],
 ['Services du Gouvernement',['Secrétariat général du gouvernement','Cabinet','Direction des affaires juridiques','Direction de la communication']],

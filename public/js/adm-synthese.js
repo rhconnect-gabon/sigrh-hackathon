@@ -1,3 +1,4 @@
+// Administration : onglet Synthèse (indicateurs, courbes, départs à la retraite prévus).
 (()=>{
 const PAL=['#009e60','#fcd116','#3a75c4','#0b2a4a','#7fc8a9','#f5e28a','#8fb2de','#566b86'];
 A.onglet('synthese','Synthèse',async z=>{
@@ -45,6 +46,15 @@ const an=n.getFullYear(),ann=[0,1,2,3,4,5,6,7].map(k=>an+k);
 const dep=ann.map(y=>vivants.filter(a=>a.statut!=='retraité'&&a.retraite&&+a.retraite.slice(0,4)===y).length);
 graphe('Départs à la retraite prévus',{type:'bar',data:{labels:ann.map(String),datasets:[{label:'Agents',data:dep,backgroundColor:'#3a75c4'}]},options:{...ech,plugins:{legend:{display:false}}}},!vivants.length);
 
+// Départs prévus dans les 12 mois : liste nominative, échéances dépassées en tête
+const proches=vivants.filter(a=>a.statut!=='retraité'&&a.retraite&&a.retraite<=L).sort((a,b)=>a.retraite.localeCompare(b.retraite));
+const auj=new Date().toISOString().slice(0,10),jma=d=>d.split('-').reverse().join('/');
+z.append(h('h2',null,'Départs prévus sous 12 mois ('+proches.length+')'));
+if(!proches.length)z.append(h('p',{class:'sub'},'Aucun départ prévu dans les 12 prochains mois.'));
+proches.forEach(a=>z.append(h('div',{class:'k'},
+  h('b',null,A.nomComplet(a)),
+  h('p',{class:'sub'},a.id+' · '+(a.grade||'')+(a.direction?' · '+a.direction:'')),
+  h('p',{class:'sub'},(a.retraite<auj?'Échéance dépassée : ':'Départ le ')+jma(a.retraite)))));
 z.append(h('p',{class:'sub'},'Données calculées en direct à partir des dossiers enregistrés. Les archives ne sont pas comptées dans les agents par catégorie.'));
 });
 })();

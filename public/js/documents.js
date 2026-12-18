@@ -1,3 +1,4 @@
+// Page Documents officiels : bibliothèque filtrée par catégorie de l'agent.
 quand(async u=>{
 z.textContent='';el('h1','Documents officiels');
 const p=(await db.doc('utilisateurs/'+u.uid).get()).data()||{};

@@ -1,3 +1,4 @@
+// Interface commune : en-tête, menu latéral, navigation du bas, menu selon le rôle, installation PWA, avatar.
 const I={menu:'M4 6h16M4 12h16M4 18h16',cloche:'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',user:'M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-4 4-6 8-6s8 2 8 6',home:'M3 11l9-8 9 8M5 10v10h14V10',suivi:'M11 18a7 7 0 100-14 7 7 0 000 14M16 16l5 5'};
 const svg=n=>`<svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg>`;
 const page=document.body.dataset.page;

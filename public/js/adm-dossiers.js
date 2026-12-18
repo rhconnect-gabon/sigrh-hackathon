@@ -1,3 +1,4 @@
+// Administration : onglet Dossiers (candidatures et inscriptions, validation, rejet, création du dossier agent).
 (()=>{
 const decider=(coll,d,statut,motif)=>{
 const lot=db.batch(),m={statut};if(motif)m.motif=motif;

@@ -1,3 +1,4 @@
+// Page agents : liste des agents et délivrance d'attestations.
 quand(async function voir(){
 const [cands,dem,ag]=await Promise.all([db.collection('candidatures').where('statut','==','validée').get(),db.collection('demandes').where('statut','==','soumise').get(),db.collection('agents').get()]);
 z.textContent='';const ids=new Set(ag.docs.map(d=>d.id));

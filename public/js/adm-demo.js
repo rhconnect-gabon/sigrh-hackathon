@@ -1,3 +1,4 @@
+// Administration : activation et suppression de 10 agents de démonstration (DEMO-01 à DEMO-10).
 (()=>{
 const D=[
 ['A1','Moussavou','Jean-Pierre','M','1971-04-12','Administrateur civil',"Ministère de l'Économie",'1998-10-01','Administration générale','en activité'],

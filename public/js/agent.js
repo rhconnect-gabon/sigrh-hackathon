@@ -1,3 +1,4 @@
+// Page agent : dossier de l'agent connecté, carrière et demandes (fonctions dans commun.js).
 quand(async function voir(u){
 z.textContent='';el('h1','Mon dossier');
 const m=(await db.doc('utilisateurs/'+u.uid).get()).data()?.matricule;

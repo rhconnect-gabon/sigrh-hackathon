@@ -1,3 +1,4 @@
+// Administration : comptes et rôles, journal d'audit, paramètres.
 (()=>{
 const ROLES=[['agent','Agent'],['rh','Responsable RH'],['admin','Administrateur']];
 

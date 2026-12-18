@@ -1,3 +1,4 @@
+// Administration : communication (messages ciblés et documents officiels).
 (()=>{
 const libelleCible=c=>c==='tous'?'Tous les utilisateurs':c.startsWith('categorie:')?'Catégorie '+c.slice(10):'Agent '+c.slice(10);
 

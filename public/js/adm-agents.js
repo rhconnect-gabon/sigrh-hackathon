@@ -1,3 +1,4 @@
+// Administration : onglets Agents et Demandes (création, modification, attestation, traitement des demandes).
 (()=>{
 const SITUATIONS=['en activité','suspendu','détaché','retraité','archivé'];
 

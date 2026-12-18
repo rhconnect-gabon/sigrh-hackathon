@@ -1,3 +1,4 @@
+// Administration : socle commun (accès Firestore, onglets, formulaires, journal d'audit, utilitaires).
 const db=firebase.firestore(),TS=()=>firebase.firestore.FieldValue.serverTimestamp();
 const A={role:'',u:null,params:R.DEF,ordre:[],tok:0};
 const $=(s,r=document)=>r.querySelector(s);

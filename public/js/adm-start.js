@@ -1,3 +1,4 @@
+// Administration : contrôle d'accès (rôles RH et admin) et affichage des onglets.
 firebase.auth().onAuthStateChanged(async u=>{
 $('#z').textContent='';$('#nav').textContent='';A.u=u;A.role='';
 if(!u){$('#msg').innerHTML='<a href="/login.html">Connectez-vous</a> avec un compte RH ou administrateur.';return;}

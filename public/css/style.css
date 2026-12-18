@@ -133,3 +133,5 @@ header .ic .avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;dis
 .pcarte dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .pcarte ul{margin:4px 0 0;padding-left:18px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
+
+.k.alerte{border-left:4px solid #fcd116}

@@ -1,3 +1,4 @@
+// Vérification publique d'un document par QR code.
 const zone=document.getElementById('doc'),code=new URLSearchParams(location.search).get('c');
 (async()=>{try{
 const d=code&&!code.includes('/')?await firebase.firestore().doc('documents/'+code).get():null;

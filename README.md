@@ -91,3 +91,9 @@ Les règles (`firestore.rules`) appliquent, par collection : accès par rôle, c
 ## Auteur
 
 Projet réalisé pour le Hackathon SIGRH, Gabon.
+
+## Documentation
+
+- [Architecture et modèle de données](docs/architecture.md)
+- [Histoire de démonstration](docs/histoire-de-demo.md)
+- [Plan de tests par rôle](docs/tests-roles.md)

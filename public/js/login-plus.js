@@ -1,3 +1,4 @@
+// Connexion : affichage du mot de passe, mot de passe oublié, création de compte (rôle agent).
 const mdp=document.getElementById('m'),msg=document.getElementById('msg');
 mdp.parentElement.insertAdjacentHTML('afterend',`<div style="display:flex;justify-content:space-between;margin-top:-6px">
 <button type="button" class="ic" id="oeil" aria-label="Afficher le mot de passe"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 15a3 3 0 100-6 3 3 0 000 6"/></svg></button>

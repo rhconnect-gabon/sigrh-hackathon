@@ -1,3 +1,4 @@
+// Inscription publique d'un fonctionnaire : listes ministère et secteur, champs par catégorie, envoi du dossier.
 (()=>{
 const db=firebase.firestore(),f=document.getElementById('f'),msg=document.getElementById('msg'),ex=document.getElementById('extras'),cat=document.getElementById('categorie');
 let P=R.DEF;

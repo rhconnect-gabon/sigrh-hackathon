@@ -1,3 +1,4 @@
+// Règles métier partagées : paramètres, âge de retraite, champs d'inscription, ouverture des documents.
 const R={
 DEF:{categories:['A1','A2','B1','B2','C','D'],ageRetraite:60,formulaires:{}},
 slug:s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,''),

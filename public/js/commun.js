@@ -1,3 +1,4 @@
+// Fonctions communes aux pages agent : accès Firestore, éléments d'interface, journal d'audit, fiche agent.
 const AGE_RETRAITE=60; // à vérifier dans la réglementation gabonaise
 const db=firebase.firestore(),z=document.getElementById('z'),msg=document.getElementById('msg');
 const el=(tag,texte,parent=z)=>{const e=document.createElement(tag);e.textContent=texte;parent.append(e);return e;};
