@@ -27,7 +27,7 @@ if(u.id===A.u.uid&&v.role!=='admin')throw new Error('Vous ne pouvez pas retirer 
 maj.role=v.role;}
 maj.matricule=mat||firebase.firestore.FieldValue.delete();
 const lot=db.batch();lot.update(u.ref,maj);A.trace(lot,'compte modifié',u.id);await lot.commit();A.ok('Compte mis à jour.');await A.maj();})))});
-});
+},true);
 
 A.onglet('params','Paramètres',async z=>{
 const P=A.params;
@@ -66,6 +66,6 @@ z.append(h('p',{class:'sub'},'Les 100 dernières actions effectuées par les res
 h('div',{class:'acts'},A.bouton('Exporter en CSV',()=>A.csv('journal',[['Date','Auteur','Action','Objet'],...j.map(x=>[A.dateH(x.date),em[x.auteur]||x.auteur,x.action,x.objet])]),'second')));
 A.liste(z,j,{texte:x=>[x.action,x.objet,em[x.auteur]].join(' '),
 carte:x=>h('div',{class:'k'},h('b',null,x.action),h('p',{class:'sub'},A.dateH(x.date)+' · '+(em[x.auteur]||x.auteur)),h('p',{class:'sub'},'Objet : '+x.objet))});
-});
+},true);
 })();
 
