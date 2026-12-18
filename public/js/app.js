@@ -35,3 +35,19 @@ teinte();new MutationObserver(teinte).observe(document.querySelector('main'),{ch
 m.insertAdjacentHTML('beforeend','<span id="traitv"></span>');const t=document.getElementById('traitv'),y=a.offsetTop+8;
 t.style.height=(a.offsetHeight-16)+'px';t.style.transform=`translateY(${+sessionStorage.traitV||y}px)`;
 document.getElementById('ouvrir').addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{t.style.transform=`translateY(${y}px)`;sessionStorage.traitV=y;})));})();
+
+// role-menu
+(()=>{const m=document.querySelector('.menu'),f=t=>[...m.querySelectorAll('a')].find(a=>a.textContent.trim()===t);
+const adm=f('Administration'),dos=f('Mon dossier'),con=f('Se connecter');
+if(adm){adm.textContent='Tableau de bord';adm.hidden=true;}if(dos)dos.hidden=true;
+addEventListener('load',()=>{try{
+if(!window.firebase||!firebase.apps||!firebase.apps.length||!firebase.firestore)return;
+firebase.auth().onAuthStateChanged(async u=>{
+if(!u){if(con)con.hidden=false;return;}
+if(con){con.textContent='Mon compte';}
+try{const s=await firebase.firestore().doc('utilisateurs/'+u.uid).get(),r=s.exists?s.data().role:'';
+if(adm&&(r==='admin'||r==='rh'))adm.hidden=false;
+if(dos&&r==='agent')dos.hidden=false;
+const y=document.getElementById('traitv'),a=m.querySelector('[aria-current]');
+if(y&&a){y.style.height=(a.offsetHeight-16)+'px';y.style.transform=`translateY(${a.offsetTop+8}px)`;}
+}catch(e){}});}catch(e){}});})();
