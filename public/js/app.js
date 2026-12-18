@@ -11,9 +11,9 @@ document.body.insertAdjacentHTML('afterbegin',`
 <nav class="menu"><h2>Menu</h2><a href="/">Accueil</a><a href="/#services">Les trois démarches</a><a href="/suivi.html">Suivre un dossier</a><a href="/login.html">Se connecter</a></nav>
 <nav class="bas">${lien('/','home','Accueil','accueil')}${lien('/suivi.html','suivi','Suivi','')}${lien('/login.html','user','Compte','login')}</nav>`);
 const bascule=o=>document.body.classList.toggle('ouvert',o);
-document.getElementById('ouvrir').onclick=()=>bascule(true);
-document.querySelector('.voile').onclick=()=>bascule(false);
-document.querySelector('.menu').onclick=()=>bascule(false);
+document.getElementById('ouvrir').onclick=()=>{bascule(true)};
+document.querySelector('.voile').onclick=()=>{bascule(false)};
+document.querySelector('.menu').onclick=e=>{if(!e.target.closest('a'))bascule(false)};
 document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/candidature.html">Déposer une candidature</a><a href="/admin.html">Administration</a>');
 document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/agent.html">Mon dossier</a><a href="/inscription.html">Inscription fonctionnaire</a><a href="/documents.html">Documents officiels</a>');
 // habillage
@@ -51,3 +51,20 @@ if(dos&&r==='agent')dos.hidden=false;
 const y=document.getElementById('traitv'),a=m.querySelector('[aria-current]');
 if(y&&a){y.style.height=(a.offsetHeight-16)+'px';y.style.transform=`translateY(${a.offsetTop+8}px)`;}
 }catch(e){}});}catch(e){}});})();
+
+// cadre menu
+(()=>{const m=document.querySelector('.menu');if(!m||document.getElementById('cadre'))return;
+m.insertAdjacentHTML('afterbegin','<span id="cadre"></span>');
+const c=document.getElementById('cadre'),v=()=>document.getElementById('traitv');
+const poser=(a,anim)=>{if(!a)return;if(!anim){c.style.transition='none';const t=v();if(t)t.style.transition='none';}
+c.style.height=a.offsetHeight+'px';c.style.width=a.offsetWidth+'px';c.style.left=a.offsetLeft+'px';c.style.transform=`translateY(${a.offsetTop}px)`;
+const t=v();if(t){t.style.height=(a.offsetHeight-16)+'px';t.style.transform=`translateY(${a.offsetTop+8}px)`;}
+if(!anim){c.getBoundingClientRect();c.style.transition='';if(t)t.style.transition='';}};
+const actif=()=>m.querySelector('a[aria-current]');
+const init=()=>poser(actif(),false);init();
+new MutationObserver(init).observe(m,{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true});
+m.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.hidden||e.ctrlKey||e.metaKey||a.target)return;
+const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
+if(u.pathname===location.pathname&&u.search===location.search&&u.hash===location.hash){bascule(false);e.preventDefault();return;}
+e.preventDefault();poser(a,true);
+setTimeout(()=>{if(u.pathname===location.pathname)bascule(false);location.href=a.href;},260);},true);})();
