@@ -1,36 +1,65 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
+
+    function connecte() { return request.auth != null; }
+    function profil() { return get(/databases/$(db)/documents/utilisateurs/$(request.auth.uid)).data; }
+    function staff() { return connecte() && profil().role in ['admin','rh']; }
+    function admin() { return connecte() && profil().role == 'admin'; }
+    function moi() { return profil().matricule; }
+    function maCat() { return get(/databases/$(db)/documents/agents/$(moi())).data.categorie; }
+    function touche(l) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(l); }
+
+    match /parametres/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
     match /suivi/{id} {
       allow get: if true;
       allow create: if staff() || (request.resource.data.keys().hasOnly(['statut'])
         && request.resource.data.statut == 'soumise'
-        && existsAfter(/databases/$(db)/documents/candidatures/$(id)));
+        && (existsAfter(/databases/$(db)/documents/candidatures/$(id))
+            || existsAfter(/databases/$(db)/documents/inscriptions/$(id))));
       allow update: if staff();
+      allow delete: if admin();
     }
+
     match /documents/{code} {
       allow get: if true;
       allow create: if staff();
     }
-    function moi() { return get(/databases/$(db)/documents/utilisateurs/$(request.auth.uid)).data.matricule; }
-    match /agents/{m} {
-      allow read: if request.auth != null && (staff() || moi() == m);
-      allow create, update: if staff();
+
+    match /utilisateurs/{uid} {
+      allow read: if connecte() && (request.auth.uid == uid || staff());
+      allow create: if connecte() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email','role','date'])
+        && request.resource.data.role == 'agent'
+        && request.resource.data.date == request.time
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if (staff() && touche(['matricule']))
+        || (admin() && touche(['role','matricule']) && request.resource.data.role in ['agent','rh','admin']);
     }
+
+    match /agents/{m} {
+      allow read: if connecte() && (staff() || moi() == m);
+      allow create, update: if staff();
+      allow delete: if admin();
+    }
+
     match /demandes/{id} {
-      allow read: if request.auth != null && (staff() || resource.data.matricule == moi());
-      allow create: if request.auth != null && request.resource.data.matricule == moi()
+      allow read: if connecte() && (staff() || resource.data.matricule == moi());
+      allow create: if connecte() && request.resource.data.matricule == moi()
         && request.resource.data.keys().hasOnly(['matricule','type','detail','statut'])
         && request.resource.data.type in ['avancement','mutation','retraite']
         && request.resource.data.detail is string && request.resource.data.detail.size() < 120
         && request.resource.data.statut == 'soumise';
       allow update: if staff() && resource.data.statut == 'soumise'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut'])
+        && touche(['statut'])
         && request.resource.data.statut in ['validée','rejetée'];
+      allow delete: if admin();
     }
-    function staff() { return request.auth != null &&
-      get(/databases/$(db)/documents/utilisateurs/$(request.auth.uid)).data.role in ['admin','rh']; }
-    match /utilisateurs/{uid} { allow read: if request.auth != null && request.auth.uid == uid; }
+
     match /candidatures/{id} {
       allow create: if request.resource.data.keys().hasOnly(['nom','email','poste','diplome','statut','date'])
         && request.resource.data.statut == 'soumise'
@@ -41,9 +70,63 @@ service cloud.firestore {
         && request.resource.data.diplome in ['BAC','BTS','Licence','Master'];
       allow read: if staff();
       allow update: if staff()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut','motif'])
-        && request.resource.data.statut in ['validée','rejetée'];
+        && touche(['statut','motif','archive','matricule','nom','email','poste','diplome'])
+        && request.resource.data.statut in ['soumise','validée','rejetée'];
+      allow delete: if admin();
     }
+
+    match /inscriptions/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['nom','prenom','sexe','naissance','email','telephone','categorie','grade','direction','recrutement','extras','statut','date'])
+        && request.resource.data.statut == 'soumise'
+        && request.resource.data.date == request.time
+        && request.resource.data.nom is string && request.resource.data.nom.size() < 80
+        && request.resource.data.prenom is string && request.resource.data.prenom.size() < 80
+        && request.resource.data.email is string && request.resource.data.email.size() < 120
+        && request.resource.data.categorie is string && request.resource.data.categorie.size() < 20
+        && request.resource.data.grade is string && request.resource.data.grade.size() < 120
+        && request.resource.data.direction is string && request.resource.data.direction.size() < 150
+        && request.resource.data.naissance is string && request.resource.data.naissance.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && (!('extras' in request.resource.data) || request.resource.data.extras is map);
+      allow read: if staff();
+      allow update: if staff()
+        && touche(['statut','motif','archive','matricule','nom','prenom','sexe','naissance','email','telephone','categorie','grade','direction','recrutement'])
+        && request.resource.data.statut in ['soumise','validée','rejetée'];
+      allow delete: if admin();
+    }
+
+    match /messages/{id} {
+      allow read: if staff() || (connecte() && (resource.data.cible == 'tous'
+        || resource.data.cible == 'matricule:' + moi()
+        || resource.data.cible == 'categorie:' + maCat()));
+      allow create: if staff() && request.resource.data.keys().hasOnly(['titre','texte','cible','auteur','date','archive'])
+        && request.resource.data.auteur == request.auth.uid
+        && request.resource.data.date == request.time
+        && request.resource.data.titre is string && request.resource.data.titre.size() < 160
+        && request.resource.data.texte is string && request.resource.data.texte.size() < 2100;
+      allow update: if staff() && touche(['archive']);
+      allow delete: if admin();
+    }
+
+    match /bibliotheque/{id} {
+      allow read: if staff() || (connecte() && ('toutes' in resource.data.cibles || maCat() in resource.data.cibles));
+      allow create: if staff() && request.resource.data.keys().hasOnly(['titre','type','description','cibles','source','lien','texte','fichier','date','auteur','archive'])
+        && request.resource.data.auteur == request.auth.uid
+        && request.resource.data.date == request.time
+        && request.resource.data.titre is string && request.resource.data.titre.size() < 210
+        && request.resource.data.cibles is list;
+      allow update: if staff() && touche(['archive','titre','type','description','cibles']);
+      allow delete: if admin();
+    }
+
+    match /fichiers/{id} {
+      allow get: if staff() || (connecte()
+        && ('toutes' in get(/databases/$(db)/documents/bibliotheque/$(id)).data.cibles
+            || maCat() in get(/databases/$(db)/documents/bibliotheque/$(id)).data.cibles));
+      allow create, update: if staff() && request.resource.data.keys().hasOnly(['data','nom','mime'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 950000;
+      allow delete: if admin();
+    }
+
     match /journal/{id} {
       allow read: if staff();
       allow create: if staff() && request.resource.data.auteur == request.auth.uid
@@ -51,3 +134,4 @@ service cloud.firestore {
     }
   }
 }
+

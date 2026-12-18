@@ -13,3 +13,18 @@ firebase.auth().languageCode='fr';
 firebase.auth().sendPasswordResetEmail(e.value)
 .then(()=>msg.textContent='Si un compte existe, un e-mail de réinitialisation a été envoyé. Vérifiez aussi les spams.')
 .catch(()=>msg.textContent='Envoi impossible. Vérifiez le réseau et réessayez.');};
+
+// creer un compte
+(function(){
+ var f=document.querySelector('form'); if(!f||document.getElementById('creer'))return;
+ var b=document.createElement('button'); b.type='button'; b.id='creer'; b.className='btn'; b.textContent='Créer un compte';
+ f.appendChild(b);
+ b.onclick=function(){
+  var e=(document.querySelector('input[type=email]')||{}).value, p=(document.querySelector('input[type=password]')||{}).value;
+  if(!e||!p||p.length<8){alert('Email et mot de passe (8 caractères minimum) requis.');return;}
+  var a=firebase.auth();
+  a.createUserWithEmailAndPassword(e,p).then(function(c){
+   return firebase.firestore().doc('utilisateurs/'+c.user.uid).set({email:e.toLowerCase(),role:'agent',date:firebase.firestore.FieldValue.serverTimestamp()});
+  }).then(function(){location.href='/';}).catch(function(x){alert(x.message);});
+ };
+})();

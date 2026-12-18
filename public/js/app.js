@@ -14,8 +14,8 @@ const bascule=o=>document.body.classList.toggle('ouvert',o);
 document.getElementById('ouvrir').onclick=()=>bascule(true);
 document.querySelector('.voile').onclick=()=>bascule(false);
 document.querySelector('.menu').onclick=()=>bascule(false);
-document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/candidature.html">Déposer une candidature</a><a href="/admin.html">Espace RH</a>');
-document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/agent.html">Mon dossier</a><a href="/agents.html">Agents et carrières</a>');
+document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/candidature.html">Déposer une candidature</a><a href="/admin.html">Administration</a>');
+document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/agent.html">Mon dossier</a><a href="/inscription.html">Inscription fonctionnaire</a><a href="/documents.html">Documents officiels</a>');
 // habillage
 (()=>{
 document.querySelector('header b').innerHTML='RHConnect Gabon<small>Recrutement · Carrière · Retraite</small>';

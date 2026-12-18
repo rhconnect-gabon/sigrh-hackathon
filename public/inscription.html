@@ -1,0 +1,23 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RHConnect Gabon</title><link rel="stylesheet" href="/css/style.css"><link rel="icon" href="/img/logo.png"></head>
+<body data-page="inscription"><main>
+<h1>Inscription d’un fonctionnaire</h1>
+<p class="sub">Les informations demandées dépendent de la catégorie. Votre dossier sera examiné par la direction des ressources humaines.</p>
+<form id="f">
+<label>Nom *<input name="nom" required maxlength="80"></label>
+<label>Prénom *<input name="prenom" required maxlength="80"></label>
+<label>Sexe<select name="sexe"><option value="">—</option><option value="M">Masculin</option><option value="F">Féminin</option></select></label>
+<label>Date de naissance *<input type="date" name="naissance" required></label>
+<label>Adresse e-mail *<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+<label>Téléphone<input type="tel" name="telephone" maxlength="30" autocomplete="tel"></label>
+<label>Catégorie *<select name="categorie" id="categorie" required></select></label>
+<label>Grade / fonction *<input name="grade" required maxlength="120"></label>
+<label>Direction / ministère d’affectation *<input name="direction" required maxlength="150"></label>
+<label>Date de recrutement<input type="date" name="recrutement"></label>
+<div id="extras"></div>
+<button class="btn">Envoyer mon inscription</button></form>
+<p id="msg" role="status"></p>
+</main><script src="/js/app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/__/firebase/init.js"></script><script src="/js/regles.js"></script><script src="/js/inscription.js"></script></body></html>
+

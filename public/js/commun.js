@@ -4,5 +4,6 @@ const el=(tag,texte,parent=z)=>{const e=document.createElement(tag);e.textConten
 const bouton=(t,fn,p)=>{const b=el('button',t,p);b.className='btn';b.onclick=()=>{b.disabled=true;Promise.resolve(fn()).catch(()=>msg.textContent='Action impossible.').finally(()=>b.disabled=false);};return b;};
 const carte=()=>{const d=el('div','');d.style.cssText='background:#fff;border-radius:12px;padding:14px;margin:12px 0';return d;};
 const trace=(lot,action,objet)=>lot.set(db.collection('journal').doc(),{auteur:firebase.auth().currentUser.uid,action,objet,date:firebase.firestore.FieldValue.serverTimestamp()});
-const fiche=(a,m,p)=>[a.nom,'Matricule : '+m,'Grade : '+a.grade,'Direction : '+a.direction,'Retraite prévue : '+a.retraite,'Situation : '+a.statut,...(a.historique||[])].forEach(t=>el('div',t,p));
+const fiche=(a,m,p)=>[[a.prenom,a.nom].filter(Boolean).join(' '),'Matricule : '+m,...(a.categorie?['Catégorie : '+a.categorie]:[]),'Grade : '+a.grade,'Direction : '+a.direction,'Retraite prévue : '+a.retraite,'Situation : '+a.statut,...(a.historique||[])].forEach(t=>el('div',t,p));
 function quand(fn){firebase.auth().onAuthStateChanged(u=>{z.textContent='';if(!u){msg.innerHTML='<a href="/login.html">Connectez-vous</a>.';return;}msg.textContent='';fn(u).catch(()=>msg.textContent='Accès refusé ou réseau indisponible.');});}
+
