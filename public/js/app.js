@@ -68,3 +68,7 @@ const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
 if(u.pathname===location.pathname&&u.search===location.search&&u.hash===location.hash){bascule(false);e.preventDefault();return;}
 e.preventDefault();poser(a,true);
 setTimeout(()=>{if(u.pathname===location.pathname)bascule(false);location.href=a.href;},260);},true);})();
+
+// PWA : manifest, couleur du navigateur et service worker
+(()=>{document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#00693e">');
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));})();
