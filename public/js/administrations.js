@@ -24,5 +24,5 @@ R.ADMIN=[
 ['Famille, Femme et Droits humains',['Protection de l’enfance','Promotion de la femme','Droits humains','Personnes handicapées et vulnérables']],
 ['Collectivités locales',['Mairies et communes','Conseils départementaux','Services déconcentrés','Finances locales']],
 ['Institutions et organismes de contrôle',['Cour des comptes','Cour constitutionnelle','Conseil d’État','Assemblée nationale (administration)','Sénat (administration)','Conseil économique, social et environnemental','Médiateur de la République']],
-['Établissement ou agence publique',['Précisez dans « Autre secteur »']]];
+['Établissement ou agence publique',[]]];
 
