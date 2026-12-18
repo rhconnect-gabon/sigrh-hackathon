@@ -49,7 +49,7 @@ d=>({nom:d.nom,email:d.email,direction:d.poste}))});
 }else{
 A.liste(z,i,{archives:true,filtres:[fs,{l:'Toutes les catégories',o:A.params.categories,f:(x,v)=>x.categorie===v}],texte:x=>[x.nom,x.prenom,x.email,x.grade,x.direction,x.categorie].join(' '),
 carte:x=>carteDoss('inscriptions',x,A.nomComplet(x),['Catégorie '+x.categorie+' · '+x.grade,x.direction,x.email+(x.telephone?' · '+x.telephone:''),'Né(e) le '+x.naissance,
-...Object.entries(x.extras||{}).map(([k,v])=>k.replace(/_/g,' ')+' : '+v),'Déposée le '+A.dateJ(x.date)+' · n° '+x.id],
+...Object.entries(x.extras||{}).map(([k,v])=>A.libelle(k)+' : '+v),'Déposée le '+A.dateJ(x.date)+' · n° '+x.id],
 async d=>{const v=await A.form('Modifier l’inscription',[{n:'nom',l:'Nom',r:true,max:80},{n:'prenom',l:'Prénom',r:true,max:80},{n:'email',l:'E-mail',t:'email',r:true,max:120},{n:'telephone',l:'Téléphone',t:'tel',max:30},{n:'categorie',l:'Catégorie',t:'select',o:A.params.categories},{n:'grade',l:'Grade / fonction',r:true,max:120},{n:'direction',l:'Direction / ministère',r:true,max:150}],d);
 return v?maj('inscriptions',d,v,'modification'):false;},
 d=>({nom:d.nom,prenom:d.prenom,sexe:d.sexe,naissance:d.naissance,email:d.email,telephone:d.telephone,categorie:d.categorie,grade:d.grade,direction:d.direction,recrutement:d.recrutement,extras:d.extras}))});

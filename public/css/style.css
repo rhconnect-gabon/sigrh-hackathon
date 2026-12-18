@@ -135,3 +135,9 @@ header .ic .avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;dis
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 
 .k.alerte{border-left:4px solid #fcd116}
+
+/* Administration : avatar et nom dans les cartes Agents et Comptes */
+.qui{display:flex;align-items:center;gap:10px;min-width:0}
+.qui b{overflow-wrap:anywhere}
+.qui .avatar{width:38px;height:38px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #f5c400;box-sizing:border-box}
+.qui .avatar.ini{font-size:1rem;border-color:transparent}

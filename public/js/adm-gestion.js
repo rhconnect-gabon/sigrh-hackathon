@@ -13,7 +13,7 @@ filtres:[
 {l:'Tous les comptes',o:[['sans','Sans dossier agent'],['avec','Avec dossier agent']],f:(u,v)=>v==='sans'?!u.matricule:!!u.matricule}],
 texte:u=>[u.email,u.matricule,u.role,nom[u.matricule]].join(' '),
 carte:u=>h('div',{class:'k'},
-h('div',{class:'tete'},h('b',null,u.email||u.id),A.badge((ROLES.find(r=>r[0]===(u.role||'agent'))||[0,'Agent'])[1],u.role==='admin'?'ok':'att')),
+h('div',{class:'tete'},h('span',{class:'qui'},A.avatar(u.photo,u.email),h('b',null,u.email||u.id)),A.badge((ROLES.find(r=>r[0]===(u.role||'agent'))||[0,'Agent'])[1],u.role==='admin'?'ok':'att')),
 h('p',{class:'sub'},u.matricule?'Dossier agent : '+u.matricule+(nom[u.matricule]?' · '+nom[u.matricule]:''):'Aucun dossier agent relié'),
 h('div',{class:'acts'},A.bouton('Modifier',async()=>{
 const champs=[...(A.role==='admin'?[{n:'role',l:'Rôle',t:'select',o:ROLES}]:[]),{n:'matricule',l:'Matricule du dossier agent (vide = délier)',max:20}];

@@ -63,7 +63,7 @@ if(!confirm('Supprimer définitivement le dossier de '+A.nomComplet(a)+' ?'))ret
 const lot=db.batch();lot.delete(a.ref);A.trace(lot,'suppression du dossier',a.id);await lot.commit();A.ok('Dossier supprimé.');await A.maj();};
 
 A.onglet('agents','Agents',async z=>{
-const ag=await A.charge('agents');ag.sort((x,y)=>A.nomComplet(x).localeCompare(A.nomComplet(y)));
+const [ag,us]=await Promise.all([A.charge('agents'),A.charge('users').catch(()=>[])]);const photos=A.photos(us);ag.sort((x,y)=>A.nomComplet(x).localeCompare(A.nomComplet(y)));
 z.append(h('div',{class:'acts'},
 A.bouton('Nouvel agent',async()=>{if(await A.nouvelAgent())await A.maj();}),
 A.bouton('Exporter en CSV',()=>A.csv('agents',[['Matricule','Nom','Prénom','Sexe','Naissance','E-mail','Téléphone','Catégorie','Grade','Direction','Recrutement','Situation','Retraite prévue'],
@@ -73,12 +73,12 @@ A.liste(z,ag,{archives:true,arch:a=>a.statut==='archivé',
 filtres:[{l:'Toutes les catégories',o:[...A.params.categories,['_','Non classé']],f:(a,v)=>(a.categorie||'_')===v},{l:'Toutes les situations',o:SITUATIONS,f:(a,v)=>a.statut===v}],
 texte:a=>[a.id,a.nom,a.prenom,a.categorie,a.grade,a.direction,a.email].join(' '),
 carte:a=>h('div',{class:'k'},
-h('div',{class:'tete'},h('b',null,A.nomComplet(a)),A.statut(a.statut)),
+h('div',{class:'tete'},h('span',{class:'qui'},A.avatar(photos[a.id],A.nomComplet(a)),h('b',null,A.nomComplet(a))),A.statut(a.statut)),
 h('p',{class:'sub'},a.id+' · Catégorie '+(a.categorie||'non classé')),
 h('p',{class:'sub'},a.grade+' · '+a.direction),
 a.email?h('p',{class:'sub'},a.email+(a.telephone?' · '+a.telephone:'')):null,
 h('p',{class:'sub'},'Retraite prévue : '+(a.retraite||'—')),
-Object.keys(a.extras||{}).length?h('p',{class:'sub'},Object.entries(a.extras).map(([k,x])=>k.replace(/_/g,' ')+' : '+x).join(' · ')):null,
+Object.keys(a.extras||{}).length?h('p',{class:'sub'},Object.entries(a.extras).map(([k,x])=>A.libelle(k)+' : '+x).join(' · ')):null,
 (a.historique||[]).length?h('details',null,h('summary',null,'Historique ('+a.historique.length+')'),a.historique.map(t=>h('p',{class:'sub'},t))):null,
 h('div',{class:'acts'},
 A.bouton('Modifier',()=>modifier(a)),

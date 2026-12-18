@@ -6,6 +6,7 @@ const [c,i,ag,dm,ms,dc]=await Promise.all(['cand','insc','agents','dem','msg','d
 const vivants=ag.filter(a=>a.statut!=='archivé');
 const att=l=>l.filter(x=>x.statut==='soumise'&&!x.archive).length;
 const lim=new Date();lim.setFullYear(lim.getFullYear()+1);const L=lim.toISOString().slice(0,10);
+const delai=await A.delaiMoyen(c,i);
 const K=[
 ['Agents en activité',ag.filter(a=>a.statut==='en activité').length,'agents'],
 ['Retraités',ag.filter(a=>a.statut==='retraité').length,'agents'],
@@ -14,7 +15,8 @@ const K=[
 ['Demandes à traiter',dm.filter(x=>x.statut==='soumise').length,'demandes'],
 ['Départs sous 12 mois',vivants.filter(a=>a.statut!=='retraité'&&a.retraite&&a.retraite<=L).length,'agents'],
 ['Messages envoyés',ms.length,'messages'],
-['Documents publiés',dc.filter(d=>!d.archive).length,'docs']];
+['Documents publiés',dc.filter(d=>!d.archive).length,'docs'],
+['Délai moyen de traitement',delai.texte,'dossiers']];
 z.append(h('div',{class:'kpis'},K.map(([t,v,l])=>h('button',{type:'button',class:'kpi',onclick:()=>{location.hash='#'+l;}},h('b',null,v),h('span',null,t)))));
 
 const g=h('div',{class:'graphes'});z.append(h('h2',null,'Chiffres et courbes'),g);

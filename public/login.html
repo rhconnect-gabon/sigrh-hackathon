@@ -12,6 +12,6 @@
 const $=i=>document.getElementById(i),auth=firebase.auth();
 auth.onAuthStateChanged(u=>{$('f').hidden=!!u;$('out').hidden=!u;$('msg').textContent=u?'Connecté : '+u.email:''});
 $('f').onsubmit=e=>{e.preventDefault();$('msg').textContent='Connexion…';
-auth.signInWithEmailAndPassword($('e').value,$('m').value).catch(()=>$('msg').textContent='Connexion impossible. Vérifiez l’e-mail, le mot de passe et le réseau.')};
+auth.signInWithEmailAndPassword($('e').value,$('m').value).then(c=>firebase.firestore().doc('utilisateurs/'+c.user.uid).get().then(s=>{const r=(s.data()||{}).role;location.href=(r==='admin'||r==='rh')?'/admin.html':'/profil.html';}).catch(()=>{})).catch(()=>$('msg').textContent='Connexion impossible. Vérifiez l’e-mail, le mot de passe et le réseau.')};
 $('out').onclick=()=>auth.signOut();
 </script><script src="/js/login-plus.js"></script></body></html>

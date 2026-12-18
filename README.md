@@ -81,6 +81,8 @@ Les règles (`firestore.rules`) appliquent, par collection : accès par rôle, c
 - Pas de limitation anti-spam sur les formulaires publics.
 - Les photos de profil sont réduites (256 px) et stockées en base64 dans Firestore, sans stockage externe.
 - Les listes de spécialités et de fonctions des tuiles d’inscription sont générales, pas la nomenclature officielle des corps et emplois.
+- Les photos de profil sont chargées avec la liste des comptes dans le Tableau de bord : adapté à quelques centaines de comptes, à paginer au-delà.
+- Les notifications et alertes de retraite sont calculées à l'ouverture de la page (pas de serveur) : aucun envoi automatique.
 - La liste des ministères et secteurs est une liste générale, à remplacer par la source officielle.
 - Quotas gratuits Firebase : suffisants pour un concours, hors périmètre pour un passage à l'échelle.
 
