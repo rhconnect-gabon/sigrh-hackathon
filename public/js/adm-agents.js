@@ -70,7 +70,7 @@ A.bouton('Exporter en CSV',()=>A.csv('agents',[['Matricule','Nom','Prénom','Sex
 ...ag.map(a=>[a.id,a.nom,a.prenom,a.sexe,a.naissance,a.email,a.telephone,a.categorie,a.grade,a.direction,a.recrutement,a.statut,a.retraite])]),'second'),
 A.role==='admin'&&A.demoBouton?A.demoBouton(ag):null));
 A.liste(z,ag,{archives:true,arch:a=>a.statut==='archivé',
-filtres:[{l:'Toutes les catégories',o:[...A.params.categories,['_','Non classé']],f:(a,v)=>(a.categorie||'_')===v},{l:'Toutes les situations',o:SITUATIONS,f:(a,v)=>a.statut===v}],
+filtres:[{l:'Tous les ministères',o:A.MIN||[],f:(a,v)=>A.ministereDe(a)===v},{l:'Toutes les catégories',o:[...A.params.categories,['_','Non classé']],f:(a,v)=>(a.categorie||'_')===v},{l:'Toutes les situations',o:SITUATIONS,f:(a,v)=>a.statut===v}],
 texte:a=>[a.id,a.nom,a.prenom,a.categorie,a.grade,a.direction,a.email].join(' '),
 carte:a=>h('div',{class:'k'},
 h('div',{class:'tete'},h('span',{class:'qui'},A.avatar(photos[a.id],A.nomComplet(a)),h('b',null,A.nomComplet(a))),A.statut(a.statut)),

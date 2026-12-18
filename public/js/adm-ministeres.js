@@ -40,6 +40,21 @@ return null;};
 const lim=new Date();lim.setFullYear(lim.getFullYear()+1);
 const L=lim.toISOString().slice(0,10);
 
+A.MIN=MIN;A.ministereDe=ministereDe;
+// Barre de filtre commune : Global > Ministère > Direction (état conservé dans A.fo)
+A.barreFiltre=ag=>{
+const fo=A.fo=A.fo||{m:'',d:''};
+const ms=[...new Set(ag.map(a=>ministereDe(a)).filter(Boolean))].sort();
+const ds=[...new Set(ag.filter(a=>!fo.m||ministereDe(a)===fo.m).map(a=>a.direction).filter(Boolean))].sort();
+const sel=(lib,val,liste,fn)=>h('select',{onchange:e=>{fn(e.target.value);A.maj();}},
+[h('option',{value:''},lib),...liste.map(x=>h('option',x===val?{value:x,selected:true}:{value:x},x))]);
+const actif=!!(fo.m||fo.d);
+return h('div',null,
+h('div',{class:'acts'},
+sel('Global (tous les ministères)',fo.m,ms,v=>{fo.m=v;fo.d='';}),
+sel('Toutes les directions',fo.d,ds,v=>{fo.d=v;}),
+actif?A.bouton('Réinitialiser',()=>{fo.m='';fo.d='';A.maj();},'second'):null),
+actif?h('p',{class:'sub'},'Vue filtrée. Les candidatures ne sont pas comptées : elles n’ont pas encore de ministère.'):null);};
 A.onglet('ministeres','Ministères',async z=>{
 const [ag,dm,ins]=await Promise.all([A.charge('agents'),A.charge('dem'),A.charge('insc')]);
 const vivants=ag.filter(a=>a.statut!=='archivé');

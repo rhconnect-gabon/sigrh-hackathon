@@ -2,7 +2,11 @@
 (()=>{
 const PAL=['#009e60','#fcd116','#3a75c4','#0b2a4a','#7fc8a9','#f5e28a','#8fb2de','#566b86'];
 A.onglet('synthese','Synthèse',async z=>{
-const [c,i,ag,dm,ms,dc]=await Promise.all(['cand','insc','agents','dem','msg','docs'].map(n=>A.charge(n)));
+let [c,i,ag,dm,ms,dc]=await Promise.all(['cand','insc','agents','dem','msg','docs'].map(n=>A.charge(n)));
+const ag0=ag,fo=A.fo=A.fo||{m:'',d:''};
+if(fo.m||fo.d){const okA=a=>(!fo.m||A.ministereDe(a)===fo.m)&&(!fo.d||a.direction===fo.d),mm={};
+ag0.forEach(a=>{mm[a.id]=a;});
+ag=ag0.filter(okA);dm=dm.filter(d=>mm[d.matricule]&&okA(mm[d.matricule]));i=i.filter(x=>okA({direction:x.direction}));c=[];}
 const vivants=ag.filter(a=>a.statut!=='archivé');
 const att=l=>l.filter(x=>x.statut==='soumise'&&!x.archive).length;
 const lim=new Date();lim.setFullYear(lim.getFullYear()+1);const L=lim.toISOString().slice(0,10);
@@ -17,6 +21,7 @@ const K=[
 ['Messages envoyés',ms.length,'messages'],
 ['Documents publiés',dc.filter(d=>!d.archive).length,'docs'],
 ['Délai moyen de traitement',delai.texte,'dossiers']];
+z.append(A.barreFiltre(ag0));
 z.append(h('div',{class:'kpis'},K.map(([t,v,l])=>h('button',{type:'button',class:'kpi',onclick:()=>{location.hash='#'+l;}},h('b',null,v),h('span',null,t)))));
 
 const g=h('div',{class:'graphes'});z.append(h('h2',null,'Chiffres et courbes'),g);
