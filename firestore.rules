@@ -6,8 +6,11 @@ service cloud.firestore {
     function profil() { return get(/databases/$(db)/documents/utilisateurs/$(request.auth.uid)).data; }
     function staff() { return connecte() && profil().role in ['admin','rh']; }
     function admin() { return connecte() && profil().role == 'admin'; }
+    function directeur() { return connecte() && profil().role == 'directeur'; }
     function moi() { return profil().matricule; }
     function maCat() { return get(/databases/$(db)/documents/agents/$(moi())).data.categorie; }
+    function maDir() { return get(/databases/$(db)/documents/agents/$(moi())).data.direction; }
+    function dirDe(m) { return get(/databases/$(db)/documents/agents/$(m)).data.direction; }
     function touche(l) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(l); }
 
     match /parametres/{id} {
@@ -21,7 +24,7 @@ service cloud.firestore {
         && request.resource.data.statut == 'soumise'
         && (existsAfter(/databases/$(db)/documents/candidatures/$(id))
             || existsAfter(/databases/$(db)/documents/inscriptions/$(id))));
-      allow update: if staff();
+      allow update: if staff() || (directeur() && touche(['statut']));
       allow delete: if admin();
     }
 
@@ -38,27 +41,38 @@ service cloud.firestore {
         && request.resource.data.date == request.time
         && request.resource.data.email == request.auth.token.email;
       allow update: if (staff() && touche(['matricule']))
-        || (admin() && touche(['role','matricule']) && request.resource.data.role in ['agent','rh','admin'])
+        || (admin() && touche(['role','matricule'])
+            && request.resource.data.role in ['agent','directeur','rh','admin'])
         || (connecte() && request.auth.uid == uid && touche(['photo'])
             && request.resource.data.photo is string && request.resource.data.photo.size() < 60000);
     }
 
     match /agents/{m} {
-      allow read: if connecte() && (staff() || moi() == m);
+      allow read: if connecte() && (staff() || moi() == m
+        || (directeur() && resource.data.direction == maDir()));
       allow create, update: if staff();
       allow delete: if admin();
     }
 
+    // Circuit : soumise -> vérifiée (directeur) -> validée ou rejetée (RH)
     match /demandes/{id} {
-      allow read: if connecte() && (staff() || resource.data.matricule == moi());
+      allow read: if connecte() && (staff() || resource.data.matricule == moi()
+        || (directeur() && dirDe(resource.data.matricule) == maDir()));
       allow create: if connecte() && request.resource.data.matricule == moi()
         && request.resource.data.keys().hasOnly(['matricule','type','detail','statut'])
         && request.resource.data.type in ['avancement','mutation','retraite']
         && request.resource.data.detail is string && request.resource.data.detail.size() < 120
         && request.resource.data.statut == 'soumise';
-      allow update: if staff() && resource.data.statut == 'soumise'
-        && touche(['statut'])
-        && request.resource.data.statut in ['validée','rejetée'];
+      allow update: if (
+          directeur() && resource.data.statut == 'soumise'
+          && dirDe(resource.data.matricule) == maDir()
+          && touche(['statut','motif'])
+          && request.resource.data.statut in ['vérifiée','rejetée']
+        ) || (
+          staff() && resource.data.statut == 'vérifiée'
+          && touche(['statut','motif'])
+          && request.resource.data.statut in ['validée','rejetée']
+        );
       allow delete: if admin();
     }
 
@@ -129,11 +143,12 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
+    // Journal : tout utilisateur connecté peut y écrire sa propre action ; seul l'admin le lit ; jamais modifiable
     match /journal/{id} {
-      allow read: if staff();
-      allow create: if staff() && request.resource.data.auteur == request.auth.uid
-        && request.resource.data.date == request.time;
+      allow read: if admin();
+      allow create: if connecte() && request.resource.data.auteur == request.auth.uid
+        && request.resource.data.date == request.time
+        && request.resource.data.keys().size() < 8;
     }
   }
 }
-
