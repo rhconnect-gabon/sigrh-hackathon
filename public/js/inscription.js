@@ -16,6 +16,16 @@ rl.append(rq);mi.parentNode.before(rl);
 rq.oninput=()=>{const v=mi.value;rem(rq.value);mi.value=[...mi.options].some(o=>o.value===v)?v:'';if(mi.value!==v)mi.onchange();};
 f.addEventListener('reset',()=>setTimeout(()=>{rq.value='';rem('');},0));
 if(R.FONCTIONS){const dl=document.createElement('datalist');dl.id='fonctions';R.FONCTIONS.forEach(x=>dl.append(new Option(x)));document.body.append(dl);const g=document.querySelector('[name=grade]');if(g)g.setAttribute('list','fonctions');}
+// Liste dynamique (parametres/structures) : remplace la liste intégrée si elle existe, sinon on garde l'intégrée
+(async()=>{try{
+const d=await R.structures.charger(db);if(!d)return;
+const sel=(R.ADMIN[mi.value]||[])[0];
+if(!R.structures.appliquer(d,false))return;
+rem(rq.value);
+const i=R.ADMIN.findIndex(m=>m[0]===sel);
+if(sel&&i>=0)mi.value=String(i);else if(sel){mi.value='';mi.onchange();}
+const dl=document.getElementById('fonctions');if(dl){dl.textContent='';R.FONCTIONS.forEach(x=>dl.append(new Option(x)));}
+}catch(e){}})();
 const AUTRE='Autre secteur (à préciser)';
 const syncDir=()=>{const m=R.ADMIN[mi.value];if(!m||!se.value){di.value='';return;}
 const s=se.value===AUTRE?(ai.value.trim()):se.value;di.value=s?(m[0]+' — '+s).slice(0,149):'';};
