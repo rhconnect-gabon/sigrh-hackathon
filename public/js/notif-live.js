@@ -25,7 +25,7 @@ function setUnread(n){
   try{var p=unread>0?(navigator.setAppBadge&&navigator.setAppBadge(unread)):(navigator.clearAppBadge&&navigator.clearAppBadge());if(p&&p.catch)p.catch(function(){});}catch(e){}
 }
 new MutationObserver(function(){if(pt)return;pt=requestAnimationFrame(function(){pt=0;paintBell();});}).observe(document.documentElement,{childList:true,subtree:true});
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[aria-label="Notifications"]');if(a&&uid)setUnread(0);});
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('#nprList');if(a&&uid)setUnread(0);});
 function onHash(){if(uid&&location.hash==='#notifications')setUnread(0);}
 addEventListener('hashchange',onHash);
 
