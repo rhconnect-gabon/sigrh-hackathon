@@ -154,3 +154,10 @@ main{box-sizing:border-box;max-width:100%}
 /* En-tête mobile : le sous-titre passe à la ligne au lieu d'être coupé */
 header small{white-space:normal;line-height:1.2;font-size:clamp(9px,2.7vw,10px)}
 header b{font-size:clamp(14px,4.2vw,15px)}
+
+/* fond-image : arrière-plan institutionnel (voile blanc dégradé, intensité moyenne) */
+html{background:#eef3ef}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(rgba(255,255,255,.38) 0%,rgba(255,255,255,.58) 55%,rgba(255,255,255,.78) 100%),url(/img/fond.jpg) center top/cover no-repeat}
+@media (min-width:900px){body::before{background-position:center 35%}}
