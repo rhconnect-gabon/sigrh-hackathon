@@ -15,4 +15,5 @@ $('f').onsubmit=e=>{e.preventDefault();$('msg').textContent='Connexion…';
 auth.signInWithEmailAndPassword($('e').value,$('m').value).then(c=>firebase.firestore().doc('utilisateurs/'+c.user.uid).get().then(s=>{const r=(s.data()||{}).role;location.href=(r==='admin'||r==='rh')?'/admin.html':'/profil.html';}).catch(()=>{})).catch(()=>$('msg').textContent='Connexion impossible. Vérifiez l’e-mail, le mot de passe et le réseau.')};
 $('out').onclick=()=>auth.signOut();
 </script><script src="/js/login-plus.js"></script><script src="/js/guide-widget.js" defer></script>
+<script src="notif-pro.js?v=1797695368" defer></script>
 </body></html>
