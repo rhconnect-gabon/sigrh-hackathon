@@ -188,12 +188,6 @@ main .sub:not(.k *){display:block;width:fit-content;max-width:100%;margin:8px au
 #services + ul li{font-weight:600}
 #services + ul li b{font-weight:900!important;font-size:1.08em;letter-spacing:.2px}
 main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-/* LOT5-KPI : tuiles de synthèse, titre et sous-titre complets sur plusieurs lignes */
-.kpis{align-items:stretch;grid-auto-rows:auto}
-.kpi{height:auto!important;min-height:0!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:3px}
-.kpi b{display:block!important;font-size:30px!important;line-height:1.1!important}
-.kpi span{display:block!important;font-size:14px!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;color:#334155}
-.kpi span+span{font-size:12.5px!important;color:#64748b}
 
 /* LOT5-ONGLETS : barre d'onglets de l'administration sur deux lignes, tous visibles */
 .onglets{flex-wrap:wrap!important;overflow-x:visible!important;overflow:visible!important;justify-content:center;gap:6px!important}
