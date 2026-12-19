@@ -178,3 +178,13 @@ body[data-page=accueil] .blocs a:nth-child(1){--g:linear-gradient(145deg,#2dd4bf
 body[data-page=accueil] .blocs a:nth-child(2){--g:linear-gradient(145deg,#c4b5fd 0%,#7c3aed 38%,#4c1d95 66%,#8b5cf6 100%)}
 body[data-page=accueil] .blocs a:nth-child(3){--g:linear-gradient(145deg,#fb923c 0%,#c2410c 40%,#7c2d12 68%,#ea580c 100%)}
 body[data-page=accueil] .blocs a:nth-child(4){--g:linear-gradient(145deg,#fda4af 0%,#e11d48 38%,#881337 66%,#f43f5e 100%)}
+
+/* LOT4-LISIBILITE : titres centrés, textes secondaires plus lisibles, tuiles d'accueil */
+main :is(h1,h2,h3):not(.hero *):not(.k *):not(.dm-sh *){text-align:center;color:#0b2447;font-weight:800;background:rgba(255,255,255,.88);padding:8px 14px;border-radius:12px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;box-sizing:border-box}
+main .sub:not(.k *){display:block;width:fit-content;max-width:100%;margin:8px auto;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.9);text-align:center;box-sizing:border-box}
+.sub,.muted,main small{color:#1f2937!important;font-weight:600!important}
+.k .sub{color:#374151!important;font-weight:600!important}
+#notifs p{display:block;width:fit-content;max-width:100%;margin:8px auto;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.9);color:#1f2937;font-weight:600;text-align:center;box-sizing:border-box}
+#services + ul li{font-weight:600}
+#services + ul li b{font-weight:900!important;font-size:1.08em;letter-spacing:.2px}
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
