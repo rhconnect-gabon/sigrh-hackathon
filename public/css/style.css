@@ -195,5 +195,6 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .kpi span{display:block!important;font-size:14px!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;color:#334155}
 .kpi span+span{font-size:12.5px!important;color:#64748b}
 
-/* LOT5-ONGLETS : barre d onglets sur plusieurs lignes, tous visibles */
-[role=tablist],.avatar{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important}
+/* LOT5-ONGLETS : barre d'onglets de l'administration sur deux lignes, tous visibles */
+.onglets{flex-wrap:wrap!important;overflow-x:visible!important;overflow:visible!important;justify-content:center;gap:6px!important}
+.onglets>*{flex:0 0 auto!important;white-space:nowrap!important;font-size:13px!important;padding:6px 10px!important}
