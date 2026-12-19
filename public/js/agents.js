@@ -1,6 +1,6 @@
 // Page agents : liste des agents et délivrance d'attestations.
 quand(async function voir(){
-const [cands,dem,ag]=await Promise.all([db.collection('candidatures').where('statut','==','validée').get(),db.collection('demandes').where('statut','==','soumise').get(),db.collection('agents').get()]);
+const [cands,dem,ag]=await Promise.all([db.collection('candidatures').where('statut','==','validée').get(),db.collection('demandes').where('statut','==','vérifiée').get(),db.collection('agents').get()]);
 z.textContent='';const ids=new Set(ag.docs.map(d=>d.id));
 el('h1','Agents et carrières');el('h2','Dossiers à créer');
 cands.forEach(d=>{const c=d.data(),m='RH-'+d.id.slice(0,6).toUpperCase();if(ids.has(m))return;const k=carte();el('div',c.nom+', '+c.poste,k);

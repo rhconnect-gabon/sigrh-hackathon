@@ -16,7 +16,7 @@ const K=[
 ['Retraités',ag.filter(a=>a.statut==='retraité').length,'agents'],
 ['Candidatures à traiter',att(c),'dossiers'],
 ['Inscriptions à traiter',att(i),'dossiers'],
-['Demandes à traiter',dm.filter(x=>x.statut==='soumise').length,'demandes'],
+['Demandes à traiter',dm.filter(x=>x.statut==='vérifiée').length,'demandes'],
 ['Départs sous 12 mois',vivants.filter(a=>a.statut!=='retraité'&&a.retraite&&a.retraite<=L).length,'agents'],
 ['Messages envoyés',ms.length,'messages'],
 ['Documents publiés',dc.filter(d=>!d.archive).length,'docs'],

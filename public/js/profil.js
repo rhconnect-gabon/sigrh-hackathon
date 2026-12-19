@@ -110,7 +110,7 @@ function rendre(info){
   const bas=creer('div',{className:'acts'});
   const lien=(t,h,c)=>creer('a',{className:'btn'+(c?' '+c:''),textContent:t,href:h});
   if(role==='admin'||role==='rh')bas.append(lien('Tableau de bord','/admin.html'));
-  if(role==='agent')bas.append(lien('Mon dossier et mes demandes','/agent.html'));
+  if(role==='agent'||role==='directeur')bas.append(lien('Mon dossier et mes demandes','/agent.html'));if(role==='directeur')bas.append(lien('Demandes de ma direction','/directeur.html'));
   const sortir=creer('button',{type:'button',className:'btn second',textContent:'Se déconnecter'});
   sortir.onclick=()=>auth.signOut().then(()=>{location.href='/';});
   bas.append(sortir);

@@ -101,15 +101,15 @@ A.trace(lot,statut,d.id);await lot.commit();A.ok(statut==='validée'?'Demande va
 A.onglet('demandes','Demandes',async z=>{
 const [dm,ag]=await Promise.all([A.charge('dem'),A.charge('agents')]);
 const nom=Object.fromEntries(ag.map(a=>[a.id,A.nomComplet(a)]));
-dm.sort((x,y)=>(x.statut==='soumise'?0:1)-(y.statut==='soumise'?0:1));
-A.liste(z,dm,{filtres:[{l:'Toutes les situations',o:[['soumise','À traiter'],['validée','Validées'],['rejetée','Rejetées']],f:(d,v)=>d.statut===v}],
+dm.sort((x,y)=>(x.statut==='vérifiée'?0:1)-(y.statut==='vérifiée'?0:1));
+A.liste(z,dm,{filtres:[{l:'Toutes les situations',o:[['soumise','Chez le directeur'],['vérifiée','À valider (RH)'],['validée','Validées'],['rejetée','Rejetées']],f:(d,v)=>d.statut===v}],
 texte:d=>[d.matricule,d.type,d.detail,nom[d.matricule]].join(' '),
 carte:d=>h('div',{class:'k'},
 h('div',{class:'tete'},h('b',null,TYPES[d.type]||d.type),A.statut(d.statut)),
 h('p',{class:'sub'},(nom[d.matricule]||'Agent inconnu')+' · '+d.matricule),
 h('p',null,d.detail),
 h('div',{class:'acts'},
-d.statut==='soumise'?[A.bouton('Valider',()=>traiter(d,'validée')),A.bouton('Rejeter',()=>traiter(d,'rejetée'),'danger')]:null,
+d.statut==='vérifiée'?[A.bouton('Valider',()=>traiter(d,'validée')),A.bouton('Rejeter',()=>traiter(d,'rejetée'),'danger')]:null,
 A.role==='admin'?A.bouton('Supprimer',async()=>{if(!confirm('Supprimer cette demande ?'))return;const lot=db.batch();lot.delete(d.ref);A.trace(lot,'suppression',d.id);await lot.commit();await A.maj();},'danger'):null))});
 });
 })();

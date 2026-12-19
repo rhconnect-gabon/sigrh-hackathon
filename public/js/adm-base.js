@@ -14,7 +14,7 @@ A.dateJ=ts=>ts&&ts.toDate?ts.toDate().toLocaleDateString('fr'):'';
 A.dateH=ts=>ts&&ts.toDate?ts.toDate().toLocaleString('fr'):'';
 A.nomComplet=a=>[a.prenom,a.nom].filter(Boolean).join(' ');
 A.trace=(lot,action,objet)=>lot.set(db.collection('journal').doc(),{auteur:A.u.uid,action,objet,date:TS()});
-const BC={soumise:'att',validée:'ok',rejetée:'ko','en activité':'ok',retraité:'gris',archivé:'gris',suspendu:'ko',détaché:'att'};
+const BC={soumise:'att',vérifiée:'att',validée:'ok',rejetée:'ko','en activité':'ok',retraité:'gris',archivé:'gris',suspendu:'ko',détaché:'att'};
 A.badge=(t,c)=>h('span',{class:'badge b-'+c},t);
 A.statut=s=>A.badge(s==='soumise'?'À traiter':s,BC[s]||'gris');
 A.bouton=(t,fn,cls='')=>h('button',{type:'button',class:'btn mini '+cls,onclick:async e=>{

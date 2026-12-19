@@ -42,7 +42,7 @@ firebase.auth().onAuthStateChanged(async u=>{
   if(matricule){
     try{
       const s=await db.collection('demandes').where('matricule','==',matricule).get();
-      s.docs.map(d=>d.data()).filter(d=>d.statut&&d.statut!=='soumise').forEach(d=>
+      s.docs.map(d=>d.data()).filter(d=>d.statut&&!['soumise','vérifiée'].includes(d.statut)).forEach(d=>
         liste.push(carte(NOMS[d.type]||'Demande',(d.statut==='validée'?'Validée':'Rejetée')+' par la direction des ressources humaines',d.detail)));
     }catch(e){}
   }

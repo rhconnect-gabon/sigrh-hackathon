@@ -57,15 +57,16 @@ service cloud.firestore {
     // Circuit : soumise -> vérifiée (directeur) -> validée ou rejetée (RH)
     match /demandes/{id} {
       allow read: if connecte() && (staff() || resource.data.matricule == moi()
-        || (directeur() && dirDe(resource.data.matricule) == maDir()));
+        || (directeur() && resource.data.direction == maDir()));
       allow create: if connecte() && request.resource.data.matricule == moi()
-        && request.resource.data.keys().hasOnly(['matricule','type','detail','statut'])
+        && request.resource.data.keys().hasOnly(['matricule','type','detail','direction','statut'])
+        && request.resource.data.direction == maDir()
         && request.resource.data.type in ['avancement','mutation','retraite']
         && request.resource.data.detail is string && request.resource.data.detail.size() < 120
         && request.resource.data.statut == 'soumise';
       allow update: if (
           directeur() && resource.data.statut == 'soumise'
-          && dirDe(resource.data.matricule) == maDir()
+          && resource.data.direction == maDir()
           && touche(['statut','motif'])
           && request.resource.data.statut in ['vérifiée','rejetée']
         ) || (

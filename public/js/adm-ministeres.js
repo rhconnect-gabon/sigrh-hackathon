@@ -62,7 +62,7 @@ const grp={},parMat={};
 ag.forEach(a=>{parMat[a.id]=ministereDe(a)||SANS;});
 vivants.forEach(a=>{const m=parMat[a.id];(grp[m]=grp[m]||[]).push(a);});
 const dem={},insc={};
-dm.filter(x=>x.statut==='soumise').forEach(d=>{const m=parMat[d.matricule]||SANS;dem[m]=(dem[m]||0)+1;});
+dm.filter(x=>x.statut==='vérifiée').forEach(d=>{const m=parMat[d.matricule]||SANS;dem[m]=(dem[m]||0)+1;});
 ins.filter(x=>x.statut==='soumise'&&!x.archive).forEach(i=>{const m=ministereDe({direction:i.direction})||SANS;insc[m]=(insc[m]||0)+1;});
 
 const actifs=l=>l.filter(a=>a.statut==='en activité').length;

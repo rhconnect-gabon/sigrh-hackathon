@@ -1,6 +1,6 @@
 // Administration : comptes et rôles, journal d'audit, paramètres.
 (()=>{
-const ROLES=[['agent','Agent'],['rh','Responsable RH'],['admin','Administrateur']];
+const ROLES=[['directeur','Directeur'],['agent','Agent'],['rh','Responsable RH'],['admin','Administrateur']];
 
 A.onglet('comptes','Comptes',async z=>{
 const [us,ag]=await Promise.all([A.charge('users'),A.charge('agents')]);
