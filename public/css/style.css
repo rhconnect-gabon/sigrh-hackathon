@@ -194,3 +194,6 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .kpi b{display:block!important;font-size:30px!important;line-height:1.1!important}
 .kpi span{display:block!important;font-size:14px!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;color:#334155}
 .kpi span+span{font-size:12.5px!important;color:#64748b}
+
+/* LOT5-ONGLETS : barre d onglets sur plusieurs lignes, tous visibles */
+[role=tablist],.avatar{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important}
