@@ -150,3 +150,7 @@ header .ic{flex:none}
 main{box-sizing:border-box;max-width:100%}
 .kpis>*,.graphes>*,.graphe,.cv{min-width:0;max-width:100%;box-sizing:border-box}
 .cv{position:relative;overflow:hidden}
+
+/* En-tête mobile : le sous-titre passe à la ligne au lieu d'être coupé */
+header small{white-space:normal;line-height:1.2;font-size:clamp(9px,2.7vw,10px)}
+header b{font-size:clamp(14px,4.2vw,15px)}
