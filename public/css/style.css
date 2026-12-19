@@ -161,3 +161,20 @@ body{background:transparent!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(rgba(255,255,255,.38) 0%,rgba(255,255,255,.58) 55%,rgba(255,255,255,.78) 100%),url(/img/fond.jpg) center top/cover no-repeat}
 @media (min-width:900px){body::before{background-position:center 35%}}
+
+/* tuiles-chrome : tuiles de la page d'accueil, une couleur chromée distincte par tuile */
+body[data-page=accueil] main li,body[data-page=accueil] .blocs a{
+ --g:linear-gradient(145deg,#2dd4a0 0%,#047857 38%,#064e3b 66%,#0f9f6e 100%);--tx:#fff;
+ position:relative;color:var(--tx);border:1px solid rgba(255,255,255,.55);
+ background:linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.08) 49%,rgba(255,255,255,0) 50%),var(--g);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -3px 8px rgba(0,0,0,.28),0 6px 16px rgba(11,42,74,.28);
+ text-shadow:0 1px 2px rgba(0,0,0,.38);transition:transform .15s,filter .15s}
+body[data-page=accueil] .blocs a:active{transform:translateY(2px);filter:brightness(.95)}
+@media(hover:hover){body[data-page=accueil] .blocs a:hover{filter:brightness(1.08)}}
+body[data-page=accueil] main li:nth-child(1){--g:linear-gradient(145deg,#2dd4a0 0%,#047857 38%,#064e3b 66%,#0f9f6e 100%)}
+body[data-page=accueil] main li:nth-child(2){--g:linear-gradient(145deg,#fff3b0 0%,#fcd34d 40%,#d99a06 70%,#ffe27a 100%);--tx:#1b2a41;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+body[data-page=accueil] main li:nth-child(3){--g:linear-gradient(145deg,#60a5fa 0%,#1d4ed8 38%,#1e3a8a 66%,#3b82f6 100%)}
+body[data-page=accueil] .blocs a:nth-child(1){--g:linear-gradient(145deg,#2dd4bf 0%,#0f766e 40%,#134e4a 68%,#14b8a6 100%)}
+body[data-page=accueil] .blocs a:nth-child(2){--g:linear-gradient(145deg,#c4b5fd 0%,#7c3aed 38%,#4c1d95 66%,#8b5cf6 100%)}
+body[data-page=accueil] .blocs a:nth-child(3){--g:linear-gradient(145deg,#fb923c 0%,#c2410c 40%,#7c2d12 68%,#ea580c 100%)}
+body[data-page=accueil] .blocs a:nth-child(4){--g:linear-gradient(145deg,#fda4af 0%,#e11d48 38%,#881337 66%,#f43f5e 100%)}
