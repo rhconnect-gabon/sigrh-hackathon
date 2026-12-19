@@ -3,7 +3,19 @@
 const db=firebase.firestore(),f=document.getElementById('f'),msg=document.getElementById('msg'),ex=document.getElementById('extras'),cat=document.getElementById('categorie');
 let P=R.DEF;
 const mi=document.getElementById('min'),se=document.getElementById('sec'),au=document.getElementById('autre'),ai=document.getElementById('aut'),di=document.getElementById('direction');
-mi.append(new Option('Choisir le ministère ou l’administration…',''),...R.ADMIN.map((m,i)=>new Option(m[0],i)));
+const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const rem=q=>{mi.textContent='';
+mi.append(new Option('Choisir le ministère ou l’administration…',''));
+const gs={};
+R.ADMIN.forEach((m,i)=>{if(q&&!nz(m[0]).includes(nz(q)))return;const c=m[2]||'Autres administrations';(gs[c]=gs[c]||[]).push(new Option(m[0],i));});
+(R.CATEGORIES||Object.keys(gs)).forEach(c=>{if(!gs[c])return;const g=document.createElement('optgroup');g.label=c;g.append(...gs[c]);mi.append(g);});};
+rem('');
+const rl=document.createElement('label');rl.append('Rechercher un ministère ou une administration');
+const rq=document.createElement('input');rq.type='search';rq.placeholder='Tapez un mot (ex. santé, finances…)';rq.autocomplete='off';
+rl.append(rq);mi.parentNode.before(rl);
+rq.oninput=()=>{const v=mi.value;rem(rq.value);mi.value=[...mi.options].some(o=>o.value===v)?v:'';if(mi.value!==v)mi.onchange();};
+f.addEventListener('reset',()=>setTimeout(()=>{rq.value='';rem('');},0));
+if(R.FONCTIONS){const dl=document.createElement('datalist');dl.id='fonctions';R.FONCTIONS.forEach(x=>dl.append(new Option(x)));document.body.append(dl);const g=document.querySelector('[name=grade]');if(g)g.setAttribute('list','fonctions');}
 const AUTRE='Autre secteur (à préciser)';
 const syncDir=()=>{const m=R.ADMIN[mi.value];if(!m||!se.value){di.value='';return;}
 const s=se.value===AUTRE?(ai.value.trim()):se.value;di.value=s?(m[0]+' — '+s).slice(0,149):'';};

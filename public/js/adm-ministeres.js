@@ -1,7 +1,7 @@
 // Administration : onglet Ministères (réservé à l'administrateur) — supervision globale et par ministère, directions et services.
 (()=>{
 const N=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’]/g,"'");
-const MIN=R.ADMIN.map(x=>x[0]).filter(n=>n!=='Établissement ou agence publique');
+const MIN=R.ADMIN.map(x=>x[0]).filter(n=>!/^Établissements? ou agences? publi/.test(n));
 const SANS='Non rattaché';
 // Mots clés du texte « direction » → ministère du catalogue (l'ordre compte : le premier qui correspond gagne)
 const REGLES=[
@@ -28,11 +28,13 @@ const REGLES=[
 ['jeunesse|sport','jeunesse'],
 ['famille|femme|droits humains','famille'],
 ['collectivit|mairie|commune','collectivit'],
-['cour des comptes|constitutionnelle|conseil d','institutions'],
+['cour des comptes|constitutionnelle|conseil d','institutions et organismes'],
 ['presidence','presidence']];
 
 const ministereDe=a=>{
 if(a.ministere&&MIN.includes(a.ministere))return a.ministere;
+const C=R.CORRESP||{};
+for(const o of [a.ministere,String(a.direction||'').split(' — ')[0]]){if(!o)continue;if(MIN.includes(o))return o;const c=C[o];if(typeof c==='string'&&MIN.includes(c))return c;if(Array.isArray(c))return null;}
 const t=N(a.direction);if(!t)return null;
 for(const [r,k] of REGLES){if(new RegExp(r).test(t)){const m=MIN.find(n=>N(n).includes(k));if(m)return m;}}
 return null;};
