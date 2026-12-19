@@ -10,7 +10,6 @@ service cloud.firestore {
     function moi() { return profil().matricule; }
     function maCat() { return get(/databases/$(db)/documents/agents/$(moi())).data.categorie; }
     function maDir() { return get(/databases/$(db)/documents/agents/$(moi())).data.direction; }
-    function dirDe(m) { return get(/databases/$(db)/documents/agents/$(m)).data.direction; }
     function touche(l) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(l); }
 
     match /parametres/{id} {
