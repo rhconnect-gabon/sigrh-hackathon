@@ -192,3 +192,19 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 /* LOT5-ONGLETS : barre d'onglets de l'administration sur deux lignes, tous visibles */
 .onglets{flex-wrap:wrap!important;overflow-x:visible!important;overflow:visible!important;justify-content:center;gap:6px!important}
 .onglets>*{flex:0 0 auto!important;white-space:nowrap!important;font-size:13px!important;padding:6px 10px!important}
+
+/* mobile-fit : aucun débordement, éléments centrés et bien dimensionnés sur mobile */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,canvas,iframe{max-width:100%}
+main,form,fieldset,.tuiles,.blocs,.kpis,.k,.pcarte,.profil-tete{min-width:0;max-width:100%}
+form,#doc,main li,.k,.pcarte{overflow-wrap:anywhere}
+input,select,textarea{max-width:100%}
+.tuiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tuile{min-width:0;max-width:100%;align-items:center;justify-content:center;text-align:center;padding:12px 8px;overflow-wrap:anywhere;hyphens:auto}
+.tuile b{font-size:clamp(.78rem,3.4vw,.92rem);line-height:1.25}
+.tuile .em{font-size:clamp(1.3rem,6.5vw,1.6rem)}
+.blocs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.blocs a{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px){.tuiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
