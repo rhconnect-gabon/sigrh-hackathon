@@ -233,3 +233,21 @@ input,select,textarea{max-width:100%}
 
 /* Titres des trois démarches : grande police moderne */
 #services + ul li b{font-family:"Outfit","Poppins","Segoe UI",Roboto,sans-serif!important;font-size:1.75rem!important;font-weight:800!important;letter-spacing:.5px!important;line-height:1.15!important;text-transform:none}
+
+/* Desktop accueil : mise en page large, uniquement a partir de 900px */
+@media(min-width:900px){
+body[data-page=accueil] main{max-width:1100px!important}
+body[data-page=accueil] .hero{padding:48px 40px}
+body[data-page=accueil] .hero h1{font-size:2.6rem!important;line-height:1.2;max-width:22ch}
+body[data-page=accueil] .hero p{font-size:1.3rem;max-width:60ch}
+body[data-page=accueil] .hero .btn{font-size:1.15rem;padding:14px 40px}
+body[data-page=accueil] main h2{font-size:1.9rem}
+body[data-page=accueil] #services + ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+body[data-page=accueil] #services + ul li{min-height:160px;display:flex!important;flex-direction:column;justify-content:center;align-items:center;font-size:1.2rem!important}
+body[data-page=accueil] #services + ul li b{font-size:2.3rem!important}
+body[data-page=accueil] .blocs{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+body[data-page=accueil] .blocs a{min-height:120px;font-size:1.15rem}
+body[data-page=accueil] #notifs p{font-size:1.1rem}
+header b{font-size:1.25rem}
+.bas{height:72px}.bas a{font-size:14px}
+}
