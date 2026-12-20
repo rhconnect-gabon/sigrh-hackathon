@@ -251,3 +251,8 @@ body[data-page=accueil] #notifs p{font-size:1.1rem}
 header b{font-size:1.25rem}
 .bas{height:72px}.bas a{font-size:14px}
 }
+
+/* Zones de securite iPhone : encoche et barre d accueil */
+header{padding-top:env(safe-area-inset-top,0px);height:auto;min-height:56px;box-sizing:content-box}
+.bas{padding-bottom:env(safe-area-inset-bottom,0px);height:calc(66px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+main{margin-top:env(safe-area-inset-top,0px)}
