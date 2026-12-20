@@ -4,7 +4,7 @@ try{if(!force&&sessionStorage.getItem('splash_vu'))return;sessionStorage.setItem
 var IMG='/img/fond.jpg';
 var MOTS=['Recrutement','Carrière','Retraite','Concours','Candidature','Mon dossier','Documents','Suivi','Attestations','Congés','Mutations','Avancement','Pension','Formation','Ministères','Directions'];
 var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var DUREE=reduit?1500:4000;
+var DUREE=10000;
 var css=[
 '#spl{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0b2a5b url('+IMG+') center bottom/cover no-repeat;overflow:hidden;transition:opacity .6s;font-family:Roboto,Arial,sans-serif}',
 '#spl.out{opacity:0;pointer-events:none}',
@@ -22,19 +22,9 @@ var o=document.createElement('div');o.id='spl';
 o.innerHTML='<div class="spl-voile"></div><div class="spl-titre"><b>RHConnect Gabon</b><span>Recrutement · Carrière · Retraite</span></div><div class="spl-pct">Chargement… 0 %</div><div class="spl-barre"><i></i></div>';
 document.documentElement.appendChild(o);
 var barre=o.querySelector('.spl-barre i'),pct=o.querySelector('.spl-pct');
-var W=window.innerWidth,H=window.innerHeight,HAUT=80,BAS=H-125;
-var n=W<500?12:16,B=[],i,j;
-for(i=0;i<n;i++){
-  var m=MOTS[i],r=Math.min(54,34+m.length*1.6),cx,cy,ok,t=0;
-  do{cx=r+Math.random()*(W-2*r);cy=HAUT+r+Math.random()*Math.max(10,BAS-HAUT-2*r);ok=true;
-    for(j=0;j<B.length;j++){var dx=cx-B[j].x,dy=cy-B[j].y;if(Math.sqrt(dx*dx+dy*dy)<r+B[j].r+4){ok=false;break;}}
-    t++;}while(!ok&&t<80);
-  var a=Math.random()*6.283,v=reduit?0:28+Math.random()*28;
-  var el=document.createElement('div');el.className='spl-b';el.textContent=m;
-  el.style.width=el.style.height=(2*r)+'px';o.appendChild(el);
-  B.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:r,m:r*r,el:el});
-}
-var t0=performance.now(),last=t0,fini=false,raf;
+var W=0,H=0,HAUT=80,BAS=0,B=[],fini=false,raf=0,t0=0,last=0;
+function mesurer(){W=o.clientWidth||window.innerWidth;H=o.clientHeight||window.innerHeight;BAS=H-125;}
+window.addEventListener('resize',mesurer);
 function finir(){
   if(fini)return;fini=true;
   barre.style.width='100%';pct.textContent='Chargement… 100 %';
@@ -42,9 +32,10 @@ function finir(){
   setTimeout(function(){cancelAnimationFrame(raf);if(o.parentNode)o.parentNode.removeChild(o);if(st.parentNode)st.parentNode.removeChild(st);},900);
 }
 o.addEventListener('click',finir);
-setTimeout(finir,9000);
+setTimeout(finir,16000);
 function pas(now){
-  var dt=Math.min(.033,(now-last)/1000);last=now;
+  if(fini)return;
+  var dt=Math.max(0,Math.min(.033,(now-last)/1000));last=now;
   var k,l,b,c;
   for(k=0;k<B.length;k++){
     b=B[k];b.x+=b.vx*dt;b.y+=b.vy*dt;
@@ -66,14 +57,33 @@ function pas(now){
   }}
   for(k=0;k<B.length;k++){b=B[k];
     var sp=Math.sqrt(b.vx*b.vx+b.vy*b.vy);
-    if(!reduit&&sp<22&&sp>0){b.vx*=22/sp;b.vy*=22/sp;}
+    if(!reduit&&sp<24&&sp>0){b.vx*=24/sp;b.vy*=24/sp;}
+    if(sp>90){b.vx*=90/sp;b.vy*=90/sp;}
     b.el.style.transform='translate3d('+(b.x-b.r)+'px,'+(b.y-b.r)+'px,0)';
   }
-  var p=Math.min(1,(now-t0)/DUREE);p=p*(2-p);
+  var p=Math.min(1,(now-t0)/DUREE);
   if(document.readyState!=='complete')p=Math.min(p,.92);
   barre.style.width=(p*100)+'%';pct.textContent='Chargement… '+Math.round(p*100)+' %';
   if(p>=1){finir();return;}
   raf=requestAnimationFrame(pas);
 }
-raf=requestAnimationFrame(pas);
+function demarrer(){
+  mesurer();
+  var n=W<500?12:16,i,j;
+  for(i=0;i<n;i++){
+    var m=MOTS[i],r=Math.min(52,36+m.length*1.4),cx,cy,ok,t=0;
+    do{cx=r+Math.random()*Math.max(1,W-2*r);cy=HAUT+r+Math.random()*Math.max(10,BAS-HAUT-2*r);ok=true;
+      for(j=0;j<B.length;j++){var ex=cx-B[j].x,ey=cy-B[j].y;if(Math.sqrt(ex*ex+ey*ey)<r+B[j].r+2){ok=false;break;}}
+      t++;}while(!ok&&t<80);
+    var a=Math.random()*6.283,v=reduit?0:35+Math.random()*25;
+    var el=document.createElement('div');el.className='spl-b';el.textContent=m;
+    el.style.width=el.style.height=(2*r)+'px';
+    el.style.transform='translate3d('+(cx-r)+'px,'+(cy-r)+'px,0)';
+    o.appendChild(el);
+    B.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:r,m:r*r,el:el});
+  }
+  t0=performance.now();last=t0;
+  raf=requestAnimationFrame(pas);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',demarrer);else demarrer();
 })();
