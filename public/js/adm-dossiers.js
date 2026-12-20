@@ -43,7 +43,7 @@ const fs={l:'Tous les statuts',o:[['soumise','À traiter'],['validée','Validée
 if(sous==='cand'){
 A.liste(z,c,{archives:true,filtres:[fs],texte:x=>[x.nom,x.poste,x.email,x.diplome].join(' '),
 carte:x=>carteDoss('candidatures',x,x.nom,[x.poste+' · '+x.diplome,x.email,'Déposée le '+A.dateJ(x.date)+' · n° '+x.id],
-async d=>{const v=await A.form('Modifier la candidature',[{n:'nom',l:'Nom complet',r:true,max:100},{n:'email',l:'E-mail',t:'email',r:true,max:100},{n:'poste',l:'Poste visé',r:true,max:100},{n:'diplome',l:'Diplôme',t:'select',o:['BAC','BTS','Licence','Master']}],d);
+async d=>{const v=await A.form('Modifier la candidature',[{n:'nom',l:'Nom complet',r:true,max:100},{n:'email',l:'E-mail',t:'email',r:true,max:100},{n:'poste',l:'Poste visé',r:true,max:100},{n:'diplome',l:'Diplôme',t:'select',o:['Doctorat','Master','Licence','BTS','BAC','BEPC','CEPE','CAP-BEP','Attestation','Sans diplôme']}],d);
 return v?maj('candidatures',d,v,'modification'):false;},
 d=>({nom:d.nom,email:d.email,direction:d.poste}))});
 }else{

@@ -2,7 +2,7 @@
 // Liste générale composée pour le prototype : à remplacer par la nomenclature officielle des corps et emplois.
 (()=>{
 R.PROVINCES=['Estuaire','Haut-Ogooué','Moyen-Ogooué','Ngounié','Nyanga','Ogooué-Ivindo','Ogooué-Lolo','Ogooué-Maritime','Woleu-Ntem'];
-R.DIPLOMES=['Certificat ou BEPC','BAC','BTS ou DUT','Licence','Master ou ingénieur','Doctorat','Autre'];
+R.DIPLOMES=['Doctorat','Master','Licence','BTS','BAC','BEPC','CEPE','CAP-BEP','Attestation','Sans diplôme'];
 
 // Champs demandés quelle que soit la famille
 R.COMMUN=[
