@@ -1,5 +1,5 @@
 // Interface commune : en-tête, menu latéral, navigation du bas, menu selon le rôle, installation PWA, avatar.
-const I={menu:'M4 6h16M4 12h16M4 18h16',cloche:'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',user:'M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-4 4-6 8-6s8 2 8 6',home:'M3 11l9-8 9 8M5 10v10h14V10',suivi:'M11 18a7 7 0 100-14 7 7 0 000 14M16 16l5 5'};
+const I={menu:'M4 6h16M4 12h16M4 18h16',cloche:'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',user:'M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-4 4-6 8-6s8 2 8 6',home:'M3 11l9-8 9 8M5 10v10h14V10',suivi:'M11 18a7 7 0 100-14 7 7 0 000 14M16 16l5 5',cand:'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5'};
 const svg=n=>`<svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg>`;
 const page=document.body.dataset.page;
 const lien=(h,n,t,p)=>`<a href="${h}" ${p===page?'aria-current="page"':''}>${svg(n)}${t}</a>`;
@@ -9,14 +9,14 @@ document.body.insertAdjacentHTML('afterbegin',`
 <a class="ic" href="/#notifications" aria-label="Notifications">${svg('cloche')}</a>
 <a class="ic" href="/login.html" aria-label="Mon compte">${svg('user')}</a></header>
 <div class="voile"></div>
-<nav class="menu"><h2>Menu</h2><a href="/">Accueil</a><a href="/#services">Les trois démarches</a><a href="/suivi.html">Suivre un dossier</a><a href="/login.html">Se connecter</a></nav>
-<nav class="bas">${lien('/','home','Accueil','accueil')}${lien('/suivi.html','suivi','Suivi','')}${lien('/login.html','user','Compte','login')}</nav>`);
+<nav class="menu"><h2>Menu</h2><a href="/">Accueil</a><a href="/candidature.html">Déposer une candidature</a><a href="/suivi.html">Suivre un dossier</a><a href="/#services">Les trois démarches</a><a href="/documents.html">Documents officiels</a><a href="/agent.html">Mon dossier</a><a href="/inscription.html">Inscription fonctionnaire</a><a href="/login.html">Se connecter</a><a href="/admin.html">Administration</a><button type="button" id="deco" class="deco" hidden>Se déconnecter</button></nav>
+<nav class="bas">${lien('/','home','Accueil','accueil')}${lien('/candidature.html','cand','Candidature','candidature')}${lien('/suivi.html','suivi','Suivi','')}${lien('/login.html','user','Compte','login')}</nav>`);
 const bascule=o=>document.body.classList.toggle('ouvert',o);
 document.getElementById('ouvrir').onclick=()=>{bascule(true)};
 document.querySelector('.voile').onclick=()=>{bascule(false)};
 document.querySelector('.menu').onclick=e=>{if(!e.target.closest('a'))bascule(false)};
-document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/candidature.html">Déposer une candidature</a><a href="/admin.html">Administration</a>');
-document.querySelector('.menu').insertAdjacentHTML('beforeend','<a href="/agent.html">Mon dossier</a><a href="/inscription.html">Inscription fonctionnaire</a><a href="/documents.html">Documents officiels</a>');
+
+
 // habillage
 (()=>{
 document.querySelector('header b').innerHTML='RHConnect Gabon<small>Recrutement · Carrière · Retraite</small>';
@@ -106,3 +106,12 @@ addEventListener('load',()=>{try{
   });
 }catch(e){}});
 })();
+
+
+// Se déconnecter (menu) : visible seulement si connecté
+(()=>{const b=document.getElementById('deco');if(!b)return;
+addEventListener('load',()=>{try{
+if(!window.firebase||!firebase.apps||!firebase.apps.length)return;
+firebase.auth().onAuthStateChanged(u=>{b.hidden=!u;});
+b.onclick=()=>firebase.auth().signOut().then(()=>{location.href='/';});
+}catch(e){}});})();
