@@ -16,7 +16,7 @@ var css=[
 '#spl .spl-pct{position:absolute;left:8%;right:8%;bottom:calc(env(safe-area-inset-bottom,0px) + 50px);text-align:center;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.8)}',
 '#spl .spl-barre{position:absolute;left:8%;right:8%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);height:14px;border-radius:999px;background:rgba(255,255,255,.35);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}',
 '#spl .spl-barre i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0a8f3c,#2ccb62)}'
-,'#spl .spl-voile{z-index:0}','#spl .spl-b{z-index:1}','#spl .spl-titre,#spl .spl-pct,#spl .spl-barre{z-index:3}','#spl .spl-t{display:block;white-space:nowrap;padding:2px 4px;border-radius:8px;border:1.5px solid #0a8f3c;background:linear-gradient(#fff,#e6f0ff);color:#071f4a;font-weight:900;font-size:9px;letter-spacing:0;line-height:1.15;text-shadow:none;box-shadow:0 2px 5px rgba(0,0,0,.3)}','#spl .spl-b{background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 10%,var(--t1) 40%,var(--t2) 62%,var(--t3) 82%,var(--t4) 100%);box-shadow:inset 0 0 12px rgba(255,255,255,.7),inset -6px -8px 14px var(--t5),inset 6px 6px 14px var(--t6),0 0 0 2px var(--t7),0 2px 10px rgba(0,0,0,.22)}'].join('');
+,'#spl .spl-voile{z-index:0}','#spl .spl-b{z-index:1}','#spl .spl-titre,#spl .spl-pct,#spl .spl-barre{z-index:3}','#spl .spl-t{display:block;white-space:nowrap;padding:1.5px 3px;border-radius:7px;border:1.5px solid #0a8f3c;background:linear-gradient(#fff,#e6f0ff);color:#071f4a;font-weight:900;font-size:8px;letter-spacing:0;line-height:1.15;text-shadow:none;box-shadow:0 2px 5px rgba(0,0,0,.3)}','#spl .spl-b{background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 10%,var(--t1) 40%,var(--t2) 62%,var(--t3) 82%,var(--t4) 100%);box-shadow:inset 0 0 12px rgba(255,255,255,.7),inset -6px -8px 14px var(--t5),inset 6px 6px 14px var(--t6),0 0 0 2px var(--t7),0 2px 10px rgba(0,0,0,.22)}'].join('');
 var st=document.createElement('style');st.textContent=css;document.documentElement.appendChild(st);
 var o=document.createElement('div');o.id='spl';
 o.innerHTML='<div class="spl-voile"></div><div class="spl-titre"><b>RHConnect Gabon</b><span>Recrutement · Carrière · Retraite</span></div><div class="spl-pct">Chargement… 0 %</div><div class="spl-barre"><i></i></div>';
@@ -69,9 +69,9 @@ function pas(now){
 }
 function demarrer(){
   mesurer();
-  var n=W<500?12:16,i,j;
+  var n=W<500?14:16,i,j;
   for(i=0;i<n;i++){
-    var m=MOTS[i],r=35,cx,cy,ok,t=0;
+    var m=MOTS[i],r=31,cx,cy,ok,t=0;
     do{cx=r+Math.random()*Math.max(1,W-2*r);cy=HAUT+r+Math.random()*Math.max(10,BAS-HAUT-2*r);ok=true;
       for(j=0;j<B.length;j++){var ex=cx-B[j].x,ey=cy-B[j].y;if(Math.sqrt(ex*ex+ey*ey)<r+B[j].r+2){ok=false;break;}}
       t++;}while(!ok&&t<80);
