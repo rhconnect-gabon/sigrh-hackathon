@@ -70,7 +70,7 @@
           ]},
           { t: "⚠️ Ce que je dois faire", p: [
             "Écrire mon nom et mon e-mail sans faute.",
-            "Choisir mon vrai diplôme : BAC, BTS, Licence ou Master.",
+            "Choisir mon vrai diplôme dans la liste, du Doctorat au BEPC, CEPE, CAP ou BEP, ou « Sans diplôme ».",
             "Garder mon numéro de dossier."
           ]},
           { t: "🔧 Comment faire", p: [
