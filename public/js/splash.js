@@ -71,7 +71,7 @@ function demarrer(){
   mesurer();
   var n=W<500?14:16,i,j;
   for(i=0;i<n;i++){
-    var m=MOTS[i],r=Math.max(30,Math.min(44,2.9*m.length+8)),cx,cy,ok,t=0;
+    var m=MOTS[i],r=42,cx,cy,ok,t=0;
     do{cx=r+Math.random()*Math.max(1,W-2*r);cy=HAUT+r+Math.random()*Math.max(10,BAS-HAUT-2*r);ok=true;
       for(j=0;j<B.length;j++){var ex=cx-B[j].x,ey=cy-B[j].y;if(Math.sqrt(ex*ex+ey*ey)<r+B[j].r+2){ok=false;break;}}
       t++;}while(!ok&&t<80);
