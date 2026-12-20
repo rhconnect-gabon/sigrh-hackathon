@@ -222,3 +222,7 @@ input,select,textarea{max-width:100%}
 @keyframes titreBrille{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
 @keyframes titreLigne{0%{background-position:0 0}100%{background-position:200% 0}}
 @media (prefers-reduced-motion:reduce){.titre-hero,.titre-hero::after{animation:none}}
+
+/* Tuiles des trois démarches : titre noir, gras, centré, au-dessus du texte */
+#services + ul li{text-align:center!important;text-align-last:center!important}
+#services + ul li b{display:block!important;text-align:center!important;margin-bottom:4px;color:#000!important;-webkit-text-fill-color:#000!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:none!important;font-weight:900!important;filter:none!important;opacity:1!important}
