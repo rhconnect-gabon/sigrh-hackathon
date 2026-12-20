@@ -119,7 +119,7 @@ function rendre(info){
 
 auth.onAuthStateChanged(async u=>{
   zone.textContent='';
-  if(!u){msg.innerHTML='<a href="/login.html">Connectez-vous</a> pour voir votre profil.';return;}
+  if(!u){msg.innerHTML='<div class="cxbox"><div class="cxico">🔒</div><h2>Connexion requise</h2><p>Connectez-vous pour voir votre profil.</p><a class="cxbtn" href="/login.html">Se connecter</a></div>';return;}
   msg.textContent='Chargement…';
   try{
     const profil=(await db.doc('utilisateurs/'+u.uid).get()).data()||{};
