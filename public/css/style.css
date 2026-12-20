@@ -159,7 +159,7 @@ header b{font-size:clamp(14px,4.2vw,15px)}
 html{background:#eef3ef}
 body{background:transparent!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(rgba(255,255,255,.38) 0%,rgba(255,255,255,.58) 55%,rgba(255,255,255,.78) 100%),url(/img/fond.jpg) center top/cover no-repeat}
+ background:url(/img/fond.jpg) center top/cover no-repeat}
 @media (min-width:900px){body::before{background-position:center 35%}}
 
 /* tuiles-chrome : tuiles de la page d'accueil, une couleur chromée distincte par tuile */
@@ -230,3 +230,6 @@ input,select,textarea{max-width:100%}
 /* Menu : bouton Se déconnecter en bas, séparé */
 .menu .deco{display:block;width:100%;margin-top:10px;padding:14px 16px;text-align:left;font:inherit;font-weight:700;color:#e5534b;background:none;border:0;border-top:1px solid rgba(128,128,128,.35);cursor:pointer}
 .menu .deco[hidden]{display:none}
+
+/* Titres des trois démarches : grande police moderne */
+#services + ul li b{font-family:"Outfit","Poppins","Segoe UI",Roboto,sans-serif!important;font-size:1.75rem!important;font-weight:800!important;letter-spacing:.5px!important;line-height:1.15!important;text-transform:none}
