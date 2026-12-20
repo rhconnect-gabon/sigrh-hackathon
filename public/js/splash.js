@@ -1,0 +1,79 @@
+(function(){
+var force=/[?&#]splash/.test(location.href);
+try{if(!force&&sessionStorage.getItem('splash_vu'))return;sessionStorage.setItem('splash_vu','1');}catch(e){}
+var IMG='/img/fond.jpg';
+var MOTS=['Recrutement','Carrière','Retraite','Concours','Candidature','Mon dossier','Documents','Suivi','Attestations','Congés','Mutations','Avancement','Pension','Formation','Ministères','Directions'];
+var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DUREE=reduit?1500:4000;
+var css=[
+'#spl{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0b2a5b url('+IMG+') center bottom/cover no-repeat;overflow:hidden;transition:opacity .6s;font-family:Roboto,Arial,sans-serif}',
+'#spl.out{opacity:0;pointer-events:none}',
+'#spl .spl-voile{position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(to bottom,rgba(11,42,91,.35),rgba(0,0,0,0) 35%,rgba(0,0,0,.3))}',
+'#spl .spl-titre{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.65)}',
+'#spl .spl-titre b{display:block;font-size:24px}',
+'#spl .spl-titre span{font-size:13px;color:#fcd116;font-weight:700}',
+'#spl .spl-b{position:absolute;left:0;top:0;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:6px;color:#0b2a5b;font-weight:700;font-size:11px;line-height:1.15;text-shadow:0 0 4px #fff,0 0 2px #fff;will-change:transform;border:1px solid rgba(255,255,255,.75);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 10%,rgba(255,255,255,.14) 38%,rgba(255,255,255,.08) 60%,rgba(110,200,255,.28) 82%,rgba(255,140,230,.38) 100%);box-shadow:inset 0 0 12px rgba(255,255,255,.7),inset -6px -8px 14px rgba(255,120,220,.28),inset 6px 6px 14px rgba(90,200,255,.32),0 2px 10px rgba(0,0,0,.22)}',
+'#spl .spl-pct{position:absolute;left:8%;right:8%;bottom:calc(env(safe-area-inset-bottom,0px) + 50px);text-align:center;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.8)}',
+'#spl .spl-barre{position:absolute;left:8%;right:8%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);height:14px;border-radius:999px;background:rgba(255,255,255,.35);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}',
+'#spl .spl-barre i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0a8f3c,#2ccb62)}'
+].join('');
+var st=document.createElement('style');st.textContent=css;document.documentElement.appendChild(st);
+var o=document.createElement('div');o.id='spl';
+o.innerHTML='<div class="spl-voile"></div><div class="spl-titre"><b>RHConnect Gabon</b><span>Recrutement · Carrière · Retraite</span></div><div class="spl-pct">Chargement… 0 %</div><div class="spl-barre"><i></i></div>';
+document.documentElement.appendChild(o);
+var barre=o.querySelector('.spl-barre i'),pct=o.querySelector('.spl-pct');
+var W=window.innerWidth,H=window.innerHeight,HAUT=80,BAS=H-125;
+var n=W<500?12:16,B=[],i,j;
+for(i=0;i<n;i++){
+  var m=MOTS[i],r=Math.min(54,34+m.length*1.6),cx,cy,ok,t=0;
+  do{cx=r+Math.random()*(W-2*r);cy=HAUT+r+Math.random()*Math.max(10,BAS-HAUT-2*r);ok=true;
+    for(j=0;j<B.length;j++){var dx=cx-B[j].x,dy=cy-B[j].y;if(Math.sqrt(dx*dx+dy*dy)<r+B[j].r+4){ok=false;break;}}
+    t++;}while(!ok&&t<80);
+  var a=Math.random()*6.283,v=reduit?0:28+Math.random()*28;
+  var el=document.createElement('div');el.className='spl-b';el.textContent=m;
+  el.style.width=el.style.height=(2*r)+'px';o.appendChild(el);
+  B.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:r,m:r*r,el:el});
+}
+var t0=performance.now(),last=t0,fini=false,raf;
+function finir(){
+  if(fini)return;fini=true;
+  barre.style.width='100%';pct.textContent='Chargement… 100 %';
+  setTimeout(function(){o.classList.add('out');},250);
+  setTimeout(function(){cancelAnimationFrame(raf);if(o.parentNode)o.parentNode.removeChild(o);if(st.parentNode)st.parentNode.removeChild(st);},900);
+}
+o.addEventListener('click',finir);
+setTimeout(finir,9000);
+function pas(now){
+  var dt=Math.min(.033,(now-last)/1000);last=now;
+  var k,l,b,c;
+  for(k=0;k<B.length;k++){
+    b=B[k];b.x+=b.vx*dt;b.y+=b.vy*dt;
+    if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx);}
+    if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx);}
+    if(b.y<HAUT+b.r){b.y=HAUT+b.r;b.vy=Math.abs(b.vy);}
+    if(b.y>BAS-b.r){b.y=BAS-b.r;b.vy=-Math.abs(b.vy);}
+  }
+  for(k=0;k<B.length;k++){for(l=k+1;l<B.length;l++){
+    b=B[k];c=B[l];
+    var dx=c.x-b.x,dy=c.y-b.y,d=Math.sqrt(dx*dx+dy*dy),mn=b.r+c.r;
+    if(d<mn&&d>0){
+      var nx=dx/d,ny=dy/d,ov=mn-d,tm=b.m+c.m;
+      b.x-=nx*ov*(c.m/tm);b.y-=ny*ov*(c.m/tm);c.x+=nx*ov*(b.m/tm);c.y+=ny*ov*(b.m/tm);
+      var vn=(b.vx-c.vx)*nx+(b.vy-c.vy)*ny;
+      if(vn>0){var im=-(1+.95)*vn/(1/b.m+1/c.m);
+        b.vx+=im*nx/b.m;b.vy+=im*ny/b.m;c.vx-=im*nx/c.m;c.vy-=im*ny/c.m;}
+    }
+  }}
+  for(k=0;k<B.length;k++){b=B[k];
+    var sp=Math.sqrt(b.vx*b.vx+b.vy*b.vy);
+    if(!reduit&&sp<22&&sp>0){b.vx*=22/sp;b.vy*=22/sp;}
+    b.el.style.transform='translate3d('+(b.x-b.r)+'px,'+(b.y-b.r)+'px,0)';
+  }
+  var p=Math.min(1,(now-t0)/DUREE);p=p*(2-p);
+  if(document.readyState!=='complete')p=Math.min(p,.92);
+  barre.style.width=(p*100)+'%';pct.textContent='Chargement… '+Math.round(p*100)+' %';
+  if(p>=1){finir();return;}
+  raf=requestAnimationFrame(pas);
+}
+raf=requestAnimationFrame(pas);
+})();
