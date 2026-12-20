@@ -222,17 +222,3 @@ input,select,textarea{max-width:100%}
 @keyframes titreBrille{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
 @keyframes titreLigne{0%{background-position:0 0}100%{background-position:200% 0}}
 @media (prefers-reduced-motion:reduce){.titre-hero,.titre-hero::after{animation:none}}
-
-/* tuiles démarches : titre en tête, phrase dessous, sans reflet, numéros en flash */
-li.dm-tuile{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;gap:2px;padding:16px 70px 16px 18px!important;min-height:84px;box-sizing:border-box}
-li.dm-tuile::before,li.dm-tuile::after{content:none!important;display:none!important}
-li.dm-tuile-1{background:linear-gradient(135deg,#0e9f6e,#087a52)!important}
-li.dm-tuile-2{background:linear-gradient(135deg,#f9dc6a,#e5b020)!important}
-li.dm-tuile-3{background:linear-gradient(135deg,#3d73e8,#2552c6)!important}
-li.dm-tuile .dm-titre{display:block!important;font-size:1.2rem!important;font-weight:800!important;line-height:1.2!important;margin:0 0 4px!important;text-align:left!important}
-li.dm-tuile .dm-phrase{display:block;font-size:.95rem;font-weight:500;line-height:1.35;text-align:left}
-li.dm-tuile .dm-num{position:absolute;right:14px;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 26px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:#0b2a5b;background:rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(11,42,91,.35),0 0 16px 4px rgba(255,255,255,.9);opacity:0;animation:dmFlash 6s linear infinite}
-li.dm-tuile-2 .dm-num{animation-delay:2s}
-li.dm-tuile-3 .dm-num{animation-delay:4s}
-@keyframes dmFlash{0%{opacity:0;transform:scale(.5)}3%{opacity:1;transform:scale(1.25)}6%{opacity:.2;transform:scale(1)}9%{opacity:1;transform:scale(1.12)}14%{opacity:1;transform:scale(1)}28%{opacity:1;transform:scale(1)}33%{opacity:0;transform:scale(.85)}100%{opacity:0;transform:scale(.85)}}
-@media (prefers-reduced-motion:reduce){li.dm-tuile .dm-num{animation:none;opacity:1}}
