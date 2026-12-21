@@ -4,7 +4,7 @@ try{if(!force&&sessionStorage.getItem('splash_vu'))return;sessionStorage.setItem
 var IMG='/img/fond.jpg';
 var MOTS=['Recrutement','Carrière','Retraite','Concours','Candidature','Mon dossier','Documents','Suivi','Attestations','Congés','Mutations','Avancement','Pension','Formation','Ministères','Directions'];
 var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var DUREE=10000;
+var DUREE=15000;
 var css=[
 '#spl{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0b2a5b url('+IMG+') center bottom/cover no-repeat;overflow:hidden;transition:opacity .6s;font-family:Roboto,Arial,sans-serif}',
 '#spl.out{opacity:0;pointer-events:none}',
@@ -32,7 +32,7 @@ function finir(){
   setTimeout(function(){cancelAnimationFrame(raf);if(o.parentNode)o.parentNode.removeChild(o);if(st.parentNode)st.parentNode.removeChild(st);},900);
 }
 o.addEventListener('click',finir);
-setTimeout(finir,16000);
+setTimeout(finir,21000);
 function pas(now){
   if(fini)return;
   var dt=Math.max(0,Math.min(.033,(now-last)/1000));last=now;
