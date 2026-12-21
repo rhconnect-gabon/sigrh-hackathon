@@ -87,6 +87,7 @@
       +row('🌙 Ne pas déranger','Sauf alertes urgentes',chk('nprDnd',S.dnd.on))
       +row('🕙 Plage horaire','De … à …','<span style="display:flex;gap:6px;">'+tm+'</span>')
       +'</div>'
+      +'<div style="flex:none;padding:10px 16px 0;border-top:1px solid #eee;"><button type="button" id="nprSave" style="width:100%;padding:13px;border-radius:12px;border:0;background:#16a34a;color:#fff;font-weight:700;font-size:15px;">💾 Enregistrer</button></div>'
       +'<div style="flex:none;display:flex;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #eee;"><button type="button" id="nprAct" style="'+BS+'">🔔 Activer</button><button type="button" id="nprT1" style="'+BS+'">▶ Son</button><button type="button" id="nprT2" style="'+BS+'">📲 Test notif</button></div>';
     wrap.appendChild(el);
     wrap.addEventListener('change',function(e){var t=e.target.id;
@@ -97,7 +98,8 @@
     wrap.addEventListener('click',function(e){
       if(e.target===wrap){closePanel();return;}
       var b=e.target.closest?e.target.closest('[id^="npr"]'):null,t=b?b.id:'';
-      if(t==='nprClose'||t==='nprList')closePanel();
+      if(t==='nprSave'){save();closePanel();toast('✅ Réglages enregistrés');}
+      else if(t==='nprClose'||t==='nprList')closePanel();
       else if(t==='nprT1')jouer('default');
       else if(t==='nprAct')activer();
       else if(t==='nprT2')test();

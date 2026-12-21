@@ -9,7 +9,7 @@ function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function K(s){return 'rhc_live_'+s+'_'+uid;}
 
 /* pastille sur la cloche de l'en-tête */
-function paintBell(){
+function paintBell(){return;
   var a=document.querySelector('a[aria-label="Notifications"]'),b=a&&a.querySelector('.nlv'),t=unread>99?'99+':String(unread);
   if(!a)return;
   if(unread>0){
